@@ -14,7 +14,7 @@ describe("OutsideWindow", () => {
     const { container } = render(<OutsideWindow />);
     const text = (sel: string) => [...container.querySelectorAll(sel)].map((n) => n.textContent);
     expect(container.querySelector(".kos-research-intro")!.textContent).toBe(OUTSIDE_INTRO);
-    expect(text(".kos-outside-heading")).toEqual(["Building", "Caring", "Teaching"]);
+    expect(text(".kos-outside-heading")).toEqual(["Leadership", "Caring", "Teaching"]);
     expect(OUTSIDE.length).toBe(7);
     expect(text(".kos-research-title")).toEqual(OUTSIDE.map((e) => e.title));
     expect(text(".kos-research-desc")).toEqual(OUTSIDE.map((e) => e.text));

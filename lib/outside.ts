@@ -24,7 +24,7 @@ export type OutsideSection = {
 export const OUTSIDE_GLYPH_IDS = ["dna", "ribbon", "chess", "heart-hand", "hospital", "chalkboard", "pencil-book", "neutral"] as const;
 export type OutsideGlyphId = (typeof OUTSIDE_GLYPH_IDS)[number];
 
-export const OUTSIDE_INTRO = "What I do outside class: starting things, looking after people, and teaching, which I love.";
+export const OUTSIDE_INTRO = "What I do outside class: leading, looking after people, and teaching, which I love.";
 
 const BUILDING: readonly OutsideEntry[] = [
   {
@@ -100,7 +100,7 @@ const TEACHING: readonly OutsideEntry[] = [
 
 /** In the order the window lists them. */
 export const OUTSIDE_SECTIONS: readonly OutsideSection[] = [
-  { heading: "Building", entries: BUILDING },
+  { heading: "Leadership", entries: BUILDING },
   { heading: "Caring", entries: CARING },
   { heading: "Teaching", entries: TEACHING },
 ];
