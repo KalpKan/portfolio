@@ -15,6 +15,10 @@ export type ResearchEntry = {
   description: string;
   /** Which drawn mark leads the row (ResearchGlyph.tsx); missing or unknown falls back to a document. */
   glyph?: ResearchGlyphId;
+  /** The organization's real logo, a path under public/images/logos/ (docs/content/logo-sources.md); replaces the drawn glyph, which stays as the fallback. */
+  logo?: string;
+  /** alt text for `logo`. */
+  logoAlt?: string;
 };
 
 /** Every mark ResearchGlyph can draw. `ultrasound` and `molecule-chain` are drawn ahead of the entries that will use them. */
@@ -30,6 +34,8 @@ export const RESEARCH: readonly ResearchEntry[] = [
   {
     slug: "neuromod-sca",
     glyph: "brain",
+    logo: "/images/logos/uhn.webp",
+    logoAlt: "University Health Network logo",
     title: "Neuromodulation for spinocerebellar ataxia: a systematic review",
     role: "Co-first author (with Malin Daunt)",
     where: "University Health Network / Western University",
@@ -40,6 +46,8 @@ export const RESEARCH: readonly ResearchEntry[] = [
   {
     slug: "dbs-mri-heating",
     glyph: "mri-lead",
+    logo: "/images/logos/uhn.webp",
+    logoAlt: "University Health Network logo",
     title: "RF heating of deep brain stimulation systems in MRI at 0.5 T and 7 T",
     role: "Undergraduate research assistant",
     where: "University Health Network",
@@ -50,6 +58,8 @@ export const RESEARCH: readonly ResearchEntry[] = [
   {
     slug: "seeg-mri-heating",
     glyph: "mri-electrode",
+    logo: "/images/logos/uhn.webp",
+    logoAlt: "University Health Network logo",
     title: "RF heating of stereo-EEG electrodes in MRI at 0.5 T and 3 T",
     role: "Undergraduate research assistant",
     where: "University Health Network",
@@ -59,6 +69,8 @@ export const RESEARCH: readonly ResearchEntry[] = [
   {
     slug: "gp63-leishmaniasis",
     glyph: "molecule",
+    logo: "/images/logos/western.svg",
+    logoAlt: "Western University logo",
     title: "Computational identification and optimization of GP63 inhibitors for leishmaniasis",
     role: "Co-author (Biochem 3381 group project)",
     where: "Western University",

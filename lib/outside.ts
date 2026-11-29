@@ -14,6 +14,10 @@ export type OutsideEntry = {
   text: string;
   /** Which drawn mark leads the card (OutsideGlyph.tsx); missing or unknown falls back to a neutral mark. */
   glyph?: OutsideGlyphId;
+  /** The organization's real logo, a path under public/images/logos/ (sources in docs/content/logo-sources.md). When set it replaces the drawn glyph; the glyph stays as the fallback. */
+  logo?: string;
+  /** alt text for `logo`, e.g. "Hospice Vaughan logo". */
+  logoAlt?: string;
 };
 
 export type OutsideSection = {
@@ -30,6 +34,8 @@ const BUILDING: readonly OutsideEntry[] = [
   {
     slug: "western-igem",
     glyph: "dna",
+    logo: "/images/logos/igem.webp",
+    logoAlt: "iGEM Foundation logo",
     title: "Western iGEM",
     role: "Director of Lab and Research",
     where: "Western University",
@@ -39,6 +45,8 @@ const BUILDING: readonly OutsideEntry[] = [
   {
     slug: "students-fight-parkinsons",
     glyph: "ribbon",
+    logo: "/images/logos/sfp.webp",
+    logoAlt: "Students Fight Parkinson's logo",
     title: "Students Fight Parkinson's",
     role: "Director of Events",
     where: "Western University",
@@ -48,6 +56,8 @@ const BUILDING: readonly OutsideEntry[] = [
   {
     slug: "tdsb-chess-league",
     glyph: "chess",
+    logo: "/images/logos/tdsb.svg",
+    logoAlt: "Toronto District School Board logo",
     title: "TDSB Chess League",
     role: "Tournament organizer",
     where: "Toronto District School Board",
@@ -60,6 +70,8 @@ const CARING: readonly OutsideEntry[] = [
   {
     slug: "hospice-vaughan",
     glyph: "heart-hand",
+    logo: "/images/logos/hospice-vaughan.webp",
+    logoAlt: "Hospice Vaughan logo",
     title: "Hospice Vaughan",
     role: "Receptionist and residence volunteer",
     where: "Vaughan, Ontario",
@@ -69,6 +81,8 @@ const CARING: readonly OutsideEntry[] = [
   {
     slug: "lhsc-victoria",
     glyph: "hospital",
+    logo: "/images/logos/lhsc.svg",
+    logoAlt: "London Health Sciences Centre logo",
     title: "LHSC Victoria Hospital",
     role: "Helping Hand volunteer",
     where: "London, Ontario",
@@ -81,6 +95,8 @@ const TEACHING: readonly OutsideEntry[] = [
   {
     slug: "ipro-tutoring",
     glyph: "chalkboard",
+    logo: "/images/logos/ipro.svg",
+    logoAlt: "iPro Tutoring icon",
     title: "iPro Tutoring",
     role: "Private tutor",
     where: "Online",
@@ -90,6 +106,8 @@ const TEACHING: readonly OutsideEntry[] = [
   {
     slug: "tdsb-math",
     glyph: "pencil-book",
+    logo: "/images/logos/tdsb.svg",
+    logoAlt: "Toronto District School Board logo",
     title: "TDSB math tutoring",
     role: "Math tutor",
     where: "Toronto District School Board",

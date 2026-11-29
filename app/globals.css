@@ -54,6 +54,8 @@
 :root {
   /* ---------------------------------------------------------- surfaces */
   /* The desk ground, and the phone's. Dark is near-black, under every window. */
+  /* Plain white tile for organization logos, white in both appearances (logos are designed for white). */
+  --logo-tile: #ffffff;
   --paper: #f3f2f2;
   --paper: light-dark(#f3f2f2, #121214);
   /* A focused window, the phone bottom sheet, the confirm sheet. */

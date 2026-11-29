@@ -118,7 +118,7 @@ describe("the small windows", () => {
     expect(rows[0].textContent).toContain(first.where);
     expect(rows[0].textContent).toContain(first.description);
     expect(container.querySelector("a")).toBeNull();
-    expect(container.querySelector("img")).toBeNull();
+    expect(container.querySelectorAll("img").length).toBe(RESEARCH.length); // organization logos only: no case-study or app screenshots
     unmount();
   });
 

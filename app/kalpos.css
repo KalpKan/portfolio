@@ -2024,6 +2024,18 @@ html[data-kos-boot="desk"] .kos-lock {
   align-items: center;
   justify-content: center;
 }
+.kos-research-glyph.kos-logo-tile {
+  background: var(--logo-tile);
+  box-shadow: inset 0 0 0 1px var(--tint-14);
+  padding: 5px;
+  overflow: hidden;
+}
+.kos-logo-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
 .kos-research-main {
   min-width: 0;
 }

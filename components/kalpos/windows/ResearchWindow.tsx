@@ -1,5 +1,6 @@
 import { RESEARCH, RESEARCH_HEADER } from "@/lib/research";
 import ResearchGlyph from "../ResearchGlyph";
+import OrgLogo from "../OrgLogo";
 
 /**
  * The Research folder (2026-10-02; redrawn 2026-11-18, Kalp: "a little bland"):
@@ -15,7 +16,7 @@ export default function ResearchWindow() {
       <ul className="kos-research">
         {RESEARCH.map((r) => (
           <li key={r.slug} className="kos-research-row">
-            <ResearchGlyph id={r.glyph} />
+            {r.logo ? <OrgLogo src={r.logo} alt={r.logoAlt ?? `${r.title} logo`} /> : <ResearchGlyph id={r.glyph} />}
             <div className="kos-research-main">
               <h3 className="kos-research-title">{r.title}</h3>
               <p className="kos-research-meta">

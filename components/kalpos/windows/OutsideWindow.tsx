@@ -1,5 +1,6 @@
 import { OUTSIDE_INTRO, OUTSIDE_SECTIONS } from "@/lib/outside";
 import OutsideGlyph from "../OutsideGlyph";
+import OrgLogo from "../OrgLogo";
 
 /**
  * The Involvement folder (2026-11-18): the Research window's look (drawn
@@ -22,7 +23,7 @@ export default function OutsideWindow() {
               const meta = [e.role, e.where, e.dates].filter(Boolean).join(" · ");
               return (
                 <li key={e.slug} className="kos-research-row">
-                  <OutsideGlyph id={e.glyph} />
+                  {e.logo ? <OrgLogo src={e.logo} alt={e.logoAlt ?? `${e.title} logo`} /> : <OutsideGlyph id={e.glyph} />}
                   <div className="kos-research-main">
                     <h3 className="kos-research-title">{e.title}</h3>
                     {meta ? <p className="kos-research-meta">{meta}</p> : null}
