@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import KalpOS from "@/components/kalpos/KalpOS";
 import { CasePlaceholder } from "@/components/kalpos/windows/CaseStudyBody";
 import CaseStudy from "@/components/showcase/CaseStudy";
 import { getCaseStudy } from "@/content/projects";
 import { isPlaceholder } from "@/content/case-study";
-import { loadProjects } from "@/lib/projects";
+import { loadProjects, redirectFor } from "@/lib/projects";
 
 // /projects/<slug>: the deep link to a case study. It opens the desk with that
 // window already open (no lock screen), with the case-study body rendered on
@@ -64,6 +64,11 @@ export default async function ProjectPage({
   const found = publishable(slug);
   if (!found) notFound();
   const { p, study, underConstruction } = found;
+  // A registry `redirect` (Clarity -> /eportfolio/clarity) replaces the case
+  // study. next.config.ts answers this path with a 307 first; this is the
+  // backstop for anything that renders the page directly.
+  const to = redirectFor(p);
+  if (to) redirect(to);
   const projects = loadProjects();
 
   const body = study ? (

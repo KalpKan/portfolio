@@ -110,6 +110,12 @@ export default function PhoneSheet({
 
   const openSheet = useCallback(
     (id: SheetId) => {
+      // Backstop for a registry `redirect` (the rows already link there).
+      const redirect = id.startsWith("case:") ? tiles.find((t) => t.slug === id.slice(5))?.redirect : null;
+      if (redirect) {
+        window.location.assign(redirect);
+        return;
+      }
       if (closing.current !== null) {
         clearTimeout(closing.current);
         closing.current = null;
@@ -120,7 +126,7 @@ export default function PhoneSheet({
       if (id.startsWith("case:")) onOpenCase(id.slice(5));
       setTimeout(() => sheetRef.current?.focus({ preventScroll: true }), 0);
     },
-    [onOpenCase],
+    [onOpenCase, tiles],
   );
   const close = useCallback(() => {
     // The Projects sheet is the desk's main content on a phone: it peeks back rather than vanishing.
@@ -193,6 +199,14 @@ export default function PhoneSheet({
                   </span>
                 </>
               );
+              if (t.kind === "case" && t.redirect)
+                return (
+                  <li key={t.slug}>
+                    <a className="kos-row" href={t.redirect} onClick={() => track("project_card_clicked", { slug: t.slug, type: "showcase", kind: t.kind })}>
+                      {inner}
+                    </a>
+                  </li>
+                );
               if (t.kind === "case")
                 return (
                   <li key={t.slug}>

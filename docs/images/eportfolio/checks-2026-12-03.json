@@ -1,0 +1,114 @@
+{
+ "axe": {
+  "profile-1440-light": {
+   "overflow": 0,
+   "violations": []
+  },
+  "clarity-1440-light": {
+   "overflow": 0,
+   "violations": []
+  },
+  "reflection-1440-light": {
+   "overflow": 0,
+   "violations": []
+  },
+  "goals-1440-light": {
+   "overflow": 0,
+   "violations": []
+  },
+  "bibliography-1440-light": {
+   "overflow": 0,
+   "violations": []
+  },
+  "profile-390-light": {
+   "overflow": 0,
+   "violations": []
+  },
+  "clarity-390-light": {
+   "overflow": 0,
+   "violations": []
+  },
+  "reflection-390-light": {
+   "overflow": 0,
+   "violations": []
+  },
+  "goals-390-light": {
+   "overflow": 0,
+   "violations": []
+  },
+  "bibliography-390-light": {
+   "overflow": 0,
+   "violations": []
+  },
+  "profile-1440-dark": {
+   "overflow": 0,
+   "violations": []
+  },
+  "clarity-1440-dark": {
+   "overflow": 0,
+   "violations": []
+  },
+  "reflection-1440-dark": {
+   "overflow": 0,
+   "violations": []
+  },
+  "goals-1440-dark": {
+   "overflow": 0,
+   "violations": []
+  },
+  "bibliography-1440-dark": {
+   "overflow": 0,
+   "violations": []
+  },
+  "profile-390-dark": {
+   "overflow": 0,
+   "violations": []
+  },
+  "clarity-390-dark": {
+   "overflow": 0,
+   "violations": []
+  },
+  "reflection-390-dark": {
+   "overflow": 0,
+   "violations": []
+  },
+  "goals-390-dark": {
+   "overflow": 0,
+   "violations": []
+  },
+  "bibliography-390-dark": {
+   "overflow": 0,
+   "violations": []
+  }
+ },
+ "links": {
+  "http://localhost:3417/eportfolio": "200 text/html",
+  "http://localhost:3417/?desk": "200 text/html",
+  "http://localhost:3417/eportfolio/clarity": "200 text/html",
+  "http://localhost:3417/eportfolio/reflection": "200 text/html",
+  "http://localhost:3417/eportfolio/goals": "200 text/html",
+  "http://localhost:3417/eportfolio/bibliography": "200 text/html",
+  "http://localhost:3417/eportfolio/Kalp_Kansara_CV.pdf": "200 application/pdf",
+  "mailto:Kalpkansara123@gmail.com": "mailto",
+  "https://github.com/KalpKan": "200 text/html",
+  "https://www.linkedin.com/in/kalp-kansara123/": "999 text/html",
+  "https://clarity-murex-nine.vercel.app/": "200 text/html",
+  "http://localhost:3417/eportfolio/Clarity_Executive_Summary.pdf": "200 application/pdf",
+  "http://localhost:3417/eportfolio/Reflection_Infographic.pdf": "200 application/pdf",
+  "http://localhost:3417/eportfolio/Clarity_Pitch_Deck.pdf": "200 application/pdf",
+  "https://elizabethwells.ca/wp-content/uploads/2012/05/Learning-Philosophy-Article.pdf": "200 application/pdf"
+ },
+ "routing": {
+  "projectsClarity": {
+   "status": 307,
+   "location": "/eportfolio/clarity"
+  },
+  "projectsUnpark": {
+   "status": 200
+  },
+  "tileHref-1440": "/eportfolio/clarity",
+  "landed-1440": "http://localhost:3417/eportfolio/clarity",
+  "rowHref-390": "/eportfolio/clarity",
+  "landed-390": "http://localhost:3417/eportfolio/clarity"
+ }
+}

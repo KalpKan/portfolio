@@ -207,6 +207,8 @@ export const SITE = {
   note: "Hi, I'm Kalp. I want to become a physician-scientist in neurotech, building tools that read and repair the brain, from brain–computer interfaces to deep brain stimulation, and bringing them safely to patients.",
   tagline: "Western University. I build things that measure something real.",
   resumeUrl: "",
+  /** Kalp's Med Sci 4000E ePortfolio (app/eportfolio): one quiet link in the About window; hidden while empty. */
+  eportfolio: "/eportfolio",
   photo: "/images/kalp/desk.webp",
   portrait: "/images/kalp/about.webp",
   musicTitle: "On repeat",
@@ -235,6 +237,8 @@ export type SiteConfig = {
   note: string;
   tagline: string;
   resumeUrl: string;
+  /** Optional; the About window's ePortfolio link, hidden while empty. */
+  eportfolio?: string;
   photo: string;
   /** Optional so older fixtures that only set photo still type-check. */
   portrait?: string;

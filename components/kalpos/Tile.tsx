@@ -64,6 +64,16 @@ export default function Tile({
   const cls = `kos-tile kos-tile--${tile.kind}`;
   const clicked = () => track("project_card_clicked", { slug: tile.slug, type: tile.showcase ? "showcase" : "app", kind: tile.kind });
 
+  // A showcase with a registry `redirect` (Clarity -> /eportfolio/clarity)
+  // is a plain same-tab link instead of a window.
+  if (tile.kind === "case" && tile.redirect) {
+    return (
+      <a className={cls} href={tile.redirect} title={tile.tagline} onClick={clicked}>
+        {art}
+        {text}
+      </a>
+    );
+  }
   if (tile.kind === "case") {
     return (
       <button

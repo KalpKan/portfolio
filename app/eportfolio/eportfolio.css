@@ -1,0 +1,729 @@
+/*
+  ePortfolio (kalpkan.com/eportfolio), DESIGN.md "ePortfolio".
+
+  Thesis: a course dossier on the desk's paper. Every colour is a KalpOS
+  token from globals.css (so Light / Dark / Auto come for free and the
+  contrast pairs are the measured ones); what is new is the type and the
+  layout: a system serif for headings and long reading, the system sans for
+  interface text, Geist Mono for the index labels, hairline rules instead of
+  cards, and a two-column index (label left, reading column right).
+
+  Text only ever uses --ink and --ink-2 (never --ink-3, which is 3.3:1 on
+  paper); links use --teal (6.4:1 light, 9:1 dark).
+
+  Motion: one entrance, the desk's geometry curve cubic-bezier(.2,.8,.2,1):
+  opacity and a 14 px rise over 520 ms, staggered 60 ms per section. Under
+  reduced motion everything is simply there.
+*/
+
+.ep {
+  --ep-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --ep-mono: var(--font-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --ep-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ep-max: 1120px;
+  --ep-gutter: clamp(16px, 4vw, 48px);
+  width: 100%;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-system);
+  font-size: 17px;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+}
+
+.ep a {
+  color: var(--teal);
+}
+.ep a:hover {
+  color: var(--link-hover);
+}
+
+.ep-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.ep-skip {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 30;
+  background: var(--card);
+  padding: 8px 14px;
+  border-radius: 8px;
+  box-shadow: var(--sh-md);
+}
+.ep-skip:focus {
+  top: 12px;
+}
+
+/* ------------------------------------------------------------- top bar */
+
+.ep-top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--frost-strong);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border-bottom: 1px solid var(--rule);
+}
+.ep-top-row,
+.ep-tabs ul {
+  max-width: var(--ep-max);
+  margin: 0 auto;
+  padding: 0 var(--ep-gutter);
+}
+.ep-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  padding-bottom: 6px;
+}
+.ep .ep-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--ink);
+  text-decoration: none;
+}
+.ep-brand-name {
+  font-family: var(--ep-serif);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.ep-brand-sub,
+.ep-kicker,
+.ep-home,
+.ep-appearance-opt,
+.ep-cite,
+.ep-note,
+.ep-dl dt,
+.ep-when {
+  font-family: var(--ep-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+.ep-brand-sub {
+  text-transform: uppercase;
+}
+.ep-top-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+.ep .ep-home {
+  color: var(--ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ep .ep-home:hover {
+  color: var(--ink);
+}
+
+.ep-appearance {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 2px;
+}
+.ep-appearance-opt {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  padding: 2px 9px;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.ep-appearance-opt[aria-checked="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.ep-tabs ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 26px;
+}
+.ep .ep-tab {
+  display: inline-block;
+  padding: 10px 0 11px;
+  font-size: 15px;
+  color: var(--ink-2);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+.ep .ep-tab:hover {
+  color: var(--ink);
+  border-bottom-color: var(--rule);
+}
+.ep .ep-tab[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--teal);
+}
+
+/* ---------------------------------------------------------------- main */
+
+.ep-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--ep-max);
+  margin: 0 auto;
+  padding: clamp(36px, 6vw, 72px) var(--ep-gutter) 72px;
+  outline: none;
+}
+
+.ep-head {
+  max-width: 820px;
+  padding-bottom: clamp(28px, 4vw, 44px);
+}
+.ep-kicker {
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+.ep-h1 {
+  font-family: var(--ep-serif);
+  font-weight: 600;
+  font-size: clamp(36px, 5.2vw, 56px);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+.ep-lede {
+  margin-top: 18px;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 64ch;
+}
+.ep-lede p {
+  margin: 0 0 0.8em;
+}
+
+.ep-section {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 12px 48px;
+  padding: 36px 0 40px;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 120px;
+}
+.ep-section-label .ep-kicker {
+  position: sticky;
+  top: 120px;
+}
+.ep-section--wide {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.ep-section--wide .ep-section-label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+.ep-section--wide .ep-section-label .ep-kicker {
+  position: static;
+}
+.ep-note {
+  margin: 0;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+.ep-h2 {
+  font-family: var(--ep-serif);
+  font-weight: 600;
+  font-size: clamp(26px, 3vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 18px;
+  text-wrap: balance;
+}
+.ep-h3 {
+  font-family: var(--ep-serif);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.25;
+  margin: 0 0 12px;
+}
+.ep-section-body p,
+.ep-section-body li {
+  max-width: 68ch;
+}
+.ep-section-body > p {
+  margin: 0 0 1em;
+}
+.ep-prose {
+  font-family: var(--ep-serif);
+  font-size: 19px;
+  line-height: 1.65;
+}
+.ep-list {
+  margin: 0 0 1em;
+  padding-left: 1.15em;
+  list-style: disc;
+}
+.ep-list li {
+  margin-bottom: 0.6em;
+  padding-left: 0.2em;
+}
+.ep-list li::marker {
+  color: var(--teal);
+}
+.ep-list strong,
+.ep-pairs dt {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Two-column definition rows: skill / example, term / definition. */
+.ep-pairs {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(160px, 240px) minmax(0, 1fr);
+  border-top: 1px solid var(--rule-soft);
+}
+.ep-pairs > div {
+  display: contents;
+}
+.ep-pairs dt,
+.ep-pairs dd {
+  margin: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.ep-pairs dt {
+  padding-right: 24px;
+}
+.ep-pairs dd p {
+  margin: 0;
+}
+.ep-pairs .ep-goal {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+/* ------------------------------------------------------------- profile */
+
+.ep-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 48px;
+  align-items: end;
+  padding-bottom: clamp(32px, 5vw, 56px);
+}
+.ep-hero .ep-head {
+  padding-bottom: 0;
+}
+.ep-portrait img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+}
+.ep-meta {
+  margin: 22px 0 0;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.ep-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 0;
+}
+.ep .ep-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: 15px;
+  text-decoration: none;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  background: var(--card);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.ep .ep-button:hover {
+  border-color: var(--ink-2);
+  color: var(--ink);
+}
+.ep .ep-button--primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.ep .ep-button--primary:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.ep-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+.ep-groups h3 {
+  font-family: var(--ep-mono);
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  margin: 0 0 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+.ep-groups ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ep-groups li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.ep-groups li strong {
+  display: block;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+.ep-groups li span {
+  display: block;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.ep-cv {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.ep-thumb img,
+.ep-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--rule);
+  background: var(--card);
+}
+
+.ep-principles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.ep-principles li {
+  border-top: 2px solid var(--ink);
+  padding-top: 12px;
+}
+.ep-principles h3 {
+  font-family: var(--ep-serif);
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+.ep-principles p {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+/* -------------------------------------------------------------- clarity */
+
+.ep-project-media {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 168px;
+  gap: 20px;
+  align-items: end;
+  margin-bottom: 28px;
+}
+.ep-logo {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
+
+/* ------------------------------------------------------------ artifacts */
+
+.ep-artifacts {
+  display: grid;
+  gap: 0;
+}
+.ep-artifact {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  gap: 36px;
+  padding: 32px 0;
+  border-top: 1px solid var(--rule-soft);
+  scroll-margin-top: 120px;
+}
+.ep-artifact:first-child {
+  border-top: 0;
+  padding-top: 4px;
+}
+.ep-artifact-more {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+.ep-figure {
+  margin: 0;
+}
+.ep-figure--page {
+  max-width: 300px;
+}
+.ep-figure figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.ep-num {
+  color: var(--teal);
+}
+.ep-dl {
+  margin: 0;
+}
+.ep-dl dt {
+  text-transform: uppercase;
+  margin-top: 14px;
+}
+.ep-dl dd {
+  margin: 4px 0 0;
+  max-width: 62ch;
+}
+.ep-cite {
+  margin: 14px 0 0;
+  letter-spacing: 0.02em;
+}
+
+/* ------------------------------------------------- reflection and goals */
+
+.ep-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule-soft);
+}
+.ep-steps li {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.ep-when {
+  text-transform: none;
+  padding-top: 3px;
+}
+
+.ep-redo + .ep-redo {
+  margin-top: 26px;
+}
+.ep-redo p {
+  margin: 0;
+}
+
+.ep-showcase {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 28px;
+  padding: 24px 0;
+  border-top: 1px solid var(--rule-soft);
+}
+.ep-showcase:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+.ep-showcase--plain {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ep-quiet {
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.ep-plan {
+  margin-top: 8px;
+  padding: 18px 20px;
+  border: 1px dashed var(--rule);
+  border-radius: 10px;
+}
+.ep-plan .ep-kicker {
+  margin-bottom: 6px;
+}
+.ep-plan ul {
+  list-style: disc;
+  margin: 0;
+  padding-left: 1.1em;
+  font-size: 15px;
+}
+
+/* --------------------------------------------------------- bibliography */
+
+.ep-refs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ep-refs li {
+  padding-left: 2em;
+  text-indent: -2em;
+  margin-bottom: 1em;
+  max-width: 76ch;
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------- footer */
+
+.ep-foot {
+  border-top: 1px solid var(--rule);
+}
+.ep-foot-inner {
+  max-width: var(--ep-max);
+  margin: 0 auto;
+  padding: 22px var(--ep-gutter) 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.ep-foot-inner p {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------- motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  .ep-rise {
+    animation: ep-rise 520ms var(--ep-ease) both;
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+}
+@keyframes ep-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------ responsive */
+
+@media (max-width: 900px) {
+  .ep-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .ep-section-label .ep-kicker {
+    position: static;
+  }
+  .ep-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .ep-portrait {
+    max-width: 240px;
+    order: -1;
+  }
+  .ep-groups,
+  .ep-principles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ep-artifact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .ep-project-media {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ep-logo {
+    max-width: 160px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ep {
+    font-size: 16px;
+  }
+  /* Two rows of tabs would hold a fifth of a phone screen: scroll away. */
+  .ep-top {
+    position: static;
+  }
+  .ep-top-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .ep-top-tools {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .ep-tabs ul {
+    gap: 0 18px;
+  }
+  .ep .ep-tab {
+    font-size: 14px;
+    padding: 8px 0 9px;
+  }
+  .ep-lede,
+  .ep-prose {
+    font-size: 17px;
+  }
+  .ep-cv,
+  .ep-showcase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ep-cv .ep-thumb,
+  .ep-showcase .ep-thumb {
+    max-width: 180px;
+  }
+  .ep-pairs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ep-pairs dt {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .ep-pairs dd {
+    padding-top: 4px;
+  }
+  .ep-steps li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

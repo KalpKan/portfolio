@@ -38,6 +38,8 @@ export function tileMark(t: Tile, signal: Signal): Mark {
 }
 
 export function statusWord(t: Tile, signal: Signal): string {
+  // A registry `redirect` (Clarity) goes to the Med Sci 4000E ePortfolio, so say so.
+  if (t.kind === "case" && t.redirect?.startsWith("/eportfolio")) return "ePortfolio";
   if (t.kind === "case") return "Case study";
   if (t.kind === "coming") return "Coming";
   if (t.archived) return "Archived";

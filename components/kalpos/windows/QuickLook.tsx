@@ -143,6 +143,12 @@ export default function QuickLook({
         Open
       </a>
     );
+  } else if (verb === "Read" && tile.redirect) {
+    action = (
+      <a className="kos-alert-btn kos-alert-btn--primary kos-ql-action" href={tile.redirect} onClick={clicked}>
+        Read
+      </a>
+    );
   } else if (verb === "Read") {
     action = (
       <button

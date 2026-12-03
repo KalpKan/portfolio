@@ -171,6 +171,7 @@
       "tagline": "In progress: my Med Sci 4000E team project, a portable knee-sleeve concept that tells a joint bleed from inflammation at the bedside, with a research partner at Robarts.",
       "type": "showcase",
       "status": "live",
+      "redirect": "/eportfolio/clarity",
       "repo": null,
       "tags": [
         "Medical device",

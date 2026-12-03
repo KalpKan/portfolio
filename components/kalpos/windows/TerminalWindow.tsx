@@ -186,7 +186,9 @@ export default function TerminalWindow({ tiles, signals, onOpenCase, onClose, on
             break;
           case "open":
             if (e.external) window.open(e.href, "_blank", "noopener,noreferrer");
-            else onOpenCase(e.slug);
+            else if (e.href.startsWith("/projects/")) onOpenCase(e.slug);
+            // a registry `redirect` (Clarity -> /eportfolio/clarity): same tab
+            else window.location.assign(e.href);
             break;
           case "status":
             runStatus();

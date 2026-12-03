@@ -113,7 +113,15 @@ export default function Desk({
     },
     [dispatch, onOpenWindow],
   );
-  const openCase = useCallback((slug: string, origin?: Rect) => open(`case:${slug}`, origin), [open]);
+  const openCase = useCallback(
+    (slug: string, origin?: Rect) => {
+      // Backstop for a registry `redirect` (the openers already link there).
+      const redirect = tiles.find((t) => t.slug === slug)?.redirect;
+      if (redirect) window.location.assign(redirect);
+      else open(`case:${slug}`, origin);
+    },
+    [open, tiles],
+  );
   const top = topWindow(windows);
   const playlist = playlistOf(site);
   const playing = playlist.length > 0;

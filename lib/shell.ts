@@ -401,8 +401,13 @@ export function runLine(ctx: ShellContext, state: ShellState, input: string): Sh
         break;
       }
       if (tile.kind === "case") {
-        lines.push(out(`Opening the ${tile.name} case study…`, "dim"));
-        effects.push({ type: "open", slug: tile.slug, href: `/projects/${tile.slug}`, external: false });
+        if (tile.redirect) {
+          lines.push(out(`Opening ${tile.redirect}…`, "dim"));
+          effects.push({ type: "open", slug: tile.slug, href: tile.redirect, external: false });
+        } else {
+          lines.push(out(`Opening the ${tile.name} case study…`, "dim"));
+          effects.push({ type: "open", slug: tile.slug, href: `/projects/${tile.slug}`, external: false });
+        }
       } else if (tile.href) {
         lines.push(out(`Opening ${tile.href} in a new tab…`, "dim"));
         effects.push({ type: "open", slug: tile.slug, href: tile.href, external: true });

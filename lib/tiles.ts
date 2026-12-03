@@ -1,5 +1,5 @@
 import type { Project } from "./projects";
-import { projectKind } from "./projects";
+import { projectKind, redirectFor } from "./projects";
 import { coverFor, type Cover } from "./covers";
 
 /**
@@ -38,6 +38,13 @@ export interface Tile {
   hero?: string | null;
   /** The picture the tile shows (lib/covers.ts): a 480 x 360 WebP rendition or a drawn SVG. */
   cover?: Cover | null;
+  /**
+   * Registry `redirect` (lib/projects.ts): a same-site page that replaces the
+   * case-study window. Every opener (tile, Quick Look, phone row, terminal)
+   * navigates there in the same tab instead. Clarity -> /eportfolio/clarity
+   * while Med Sci 4000E is marked; null for everything else.
+   */
+  redirect?: string | null;
 }
 
 export const HARDWARE_TAGS = new Set(
@@ -83,8 +90,10 @@ export function tileFor(p: Project): Tile {
     case "coming":
     case "showcase-soon":
       return { ...base, kind: "coming", href: p.repo, external: true, healthUrl: null, archived: false };
-    case "showcase":
-      return { ...base, kind: "case", href: `/projects/${p.slug}`, external: false, healthUrl: null, archived: false };
+    case "showcase": {
+      const redirect = redirectFor(p);
+      return { ...base, kind: "case", href: redirect ?? `/projects/${p.slug}`, ...(redirect ? { redirect } : {}), external: false, healthUrl: null, archived: false };
+    }
   }
 }
 

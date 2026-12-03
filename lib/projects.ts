@@ -42,6 +42,17 @@ const ShowcaseProject = z.object({
   // A "url"/"healthUrl" here is a mistake: showcases live on the hub.
   url: z.never().optional(),
   healthUrl: z.never().optional(),
+  // Optional same-site page that replaces the case study everywhere: the desk
+  // tile, Quick Look, the phone sheet, the terminal's `open` and the
+  // /projects/<slug> deep link (a temporary redirect in next.config.ts).
+  // Clarity uses it while Med Sci 4000E is being marked (2026-12-03, Kalp):
+  // "redirect": "/eportfolio/clarity". To switch back to the case-study
+  // window, delete that one line from projects.json; content/projects/clarity.ts
+  // is untouched and takes over again.
+  redirect: z
+    .string()
+    .regex(/^\/[a-z0-9/-]+$/, "redirect must be a same-site path like /eportfolio/clarity")
+    .optional(),
 });
 
 export const ProjectSchema = z.discriminatedUnion("type", [
@@ -57,6 +68,11 @@ export type Project = z.infer<typeof ProjectSchema>;
 export type AppProjectT = z.infer<typeof AppProject>;
 export type ShowcaseProjectT = z.infer<typeof ShowcaseProject>;
 export type ProjectStatus = Project["status"];
+
+/** The same-site page a showcase sends visitors to instead of its case study, if any. */
+export function redirectFor(p: Project): string | null {
+  return p.type === "showcase" && p.redirect ? p.redirect : null;
+}
 
 /** Validate any value against the registry schema. Throws on invalid input. */
 export function parseProjects(raw: unknown): Project[] {

@@ -17,6 +17,11 @@ export default function AboutWindow({ site }: { site: SiteConfig }) {
       <h2>{site.name}</h2>
       <p className="kos-muted">{site.tagline}</p>
       <p>{site.note}</p>
+      {site.eportfolio ? (
+        <p>
+          <a href={site.eportfolio}>Med Sci 4000E ePortfolio →</a>
+        </p>
+      ) : null}
       {site.resumeUrl ? (
         <p>
           <a href={site.resumeUrl} target="_blank" rel="noreferrer">

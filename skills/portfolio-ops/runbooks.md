@@ -761,3 +761,16 @@ Tests: `lib/obsidian-interests.test.ts` runs the script against `tests/fixtures/
 ## Populate a hardware case study from KiCad + LTspice files
 
 Done 2026-11-18 for DIY EEG (source folder `~/Desktop/EEG Circuit /`, trailing space, READ-ONLY: copy into a scratch dir; the private plan PDF is never published). (1) Simulation: `cp EEG_Simulation.cir sim.cir`, then `/Applications/LTspice.app/Contents/MacOS/LTspice -b -ascii sim.cir` runs headless in 0.3 s (LTspice 17.2.4 for macOS; no `timeout` binary on macOS, just run it) and writes `sim.log` (UTF-16; the `.meas` results), `sim.raw` (UTF-16 ASCII raw: parse `Variables:` after a newline, `No. Variables:` also contains the word) . Plot with matplotlib on an opaque white 1200×900 canvas, site ink and cyan/magenta, and mark the image `tone: "document"` so the dark theme inverts it; every point is a solver point, nothing smoothed. (2) Schematic: `kicad-cli sch export svg --no-background-color --exclude-drawing-sheet`, sharp density 300 to width 4000, trim, crop per stage, pad onto white 4:3 (gallery) or 16:9 (hero). (3) The registry `status` must be `live` for the tile to open (a `coming` showcase tile opens nothing): set `underConstruction: true` in the content file to keep the meta line "under construction". (4) Cover: add a `COVERS` line in `scripts/tile-covers.mjs` and the slug in `RASTER_COVERS`.
+
+## Switch Clarity back from the ePortfolio (after Med Sci 4000E is marked)
+
+Since 2026-12-03 (Kalp: "make it so that clarity takes you to a separate eportfolio page ... we are going to change this once the assignment is marked") the Clarity showcase carries a registry `redirect`:
+
+```json
+"redirect": "/eportfolio/clarity",
+```
+
+in its `projects.json` entry. That one field makes every opener go to the ePortfolio page in the same tab: the Projects tile and Quick Look "Read" (`components/kalpos/Tile.tsx`, `windows/QuickLook.tsx`, both render a plain link), the phone sheet row (`PhoneSheet.tsx`), the terminal's `open clarity` (`lib/shell.ts` → `TerminalWindow.tsx`), and `/projects/clarity`, which `next.config.ts` `redirects()` answers with a **307** built from the registry (the page itself calls `redirect()` as a backstop). The tile's status word reads "ePortfolio" (`lib/signal.ts`).
+
+To switch back: delete that one line, then `env -u NODE_OPTIONS npx vitest run --pool=forks --maxWorkers=1` — `lib/redirect.test.tsx` will fail on its Clarity expectations; delete or flip that file. `content/projects/clarity.ts` was never touched and takes over again. Check: `curl -sI https://kalpkan.com/projects/clarity | head -1` says `200`, not `307`. The `/eportfolio` pages themselves stay up either way.
+
