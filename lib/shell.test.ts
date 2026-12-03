@@ -118,7 +118,7 @@ describe("ls", () => {
 
   it("lists several paths with headings", () => {
     const out = text(runLine(ctx, INITIAL_STATE, "ls etc trash").lines);
-    expect(out).toBe("etc:\nhostname  motd\n\ntrash:\ntoken-coinflip.md");
+    expect(out).toBe("etc:\nhostname  motd\n\ntrash:\ntoken-coinflip.md  widget-flashcards.md");
   });
 });
 

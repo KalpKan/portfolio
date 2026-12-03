@@ -122,14 +122,13 @@ describe("the small windows", () => {
     unmount();
   });
 
-  it("Trash lists the two scrapped coinflip repos with links", () => {
+  it("Trash lists the two scrapped ideas as plain names, no links", () => {
     const { container, unmount } = render(<TrashWindow />);
     expect(container.textContent).toContain("Scrapped ideas");
-    const hrefs = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href"));
-    expect(hrefs).toEqual([
-      "https://github.com/KalpKan/token-gamble-coinflip",
-      "https://github.com/KalpKan/token-coinflip",
-    ]);
+    expect(container.textContent).toContain("Two ideas I scrapped.");
+    const names = [...container.querySelectorAll("li b")].map((b) => b.textContent);
+    expect(names).toEqual(["Widget flashcards", "Paid widget ads"]);
+    expect(container.querySelector("a")).toBeNull();
     unmount();
   });
 

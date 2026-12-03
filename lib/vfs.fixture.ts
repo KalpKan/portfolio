@@ -68,7 +68,8 @@ export function fixtureVfs(): VDir {
       ],
       contact: { email: "k@example.com", github: "https://github.com/KalpKan", linkedin: "https://www.linkedin.com/in/kalp-kansara123/" },
     },
-    scrapped: [{ name: "token-coinflip", line: "The first cut.", href: "https://github.com/KalpKan/token-coinflip" }],
+    scrapped: [{ name: "token-coinflip", line: "The first cut.", href: "https://github.com/KalpKan/token-coinflip" },
+      { name: "Widget flashcards", line: "An idea with no repo." }],
     hostname: "kalpkan.com",
   });
 }

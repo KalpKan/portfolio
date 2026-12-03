@@ -139,7 +139,10 @@ export function buildVfs({ projects, caseStudies, site, scrapped, research = [],
   }
 
   const trash: Record<string, VNode> = {};
-  for (const s of scrapped) trash[`${s.name}.md`] = file(`# ${s.name}\n\n${s.line}\n\nrepo: ${s.href}`);
+  for (const s of scrapped) {
+    const slug = s.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    trash[`${slug}.md`] = file(`# ${s.name}\n\n${s.line}${s.href ? `\n\nrepo: ${s.href}` : ""}`);
+  }
 
   const live = projects.filter((p) => projectKind(p) === "live").length;
   const motd = [

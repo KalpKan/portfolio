@@ -45,7 +45,8 @@ describe("buildVfs", () => {
     expect(listDir(getNode(root, "/about") as VDir)).toEqual(["README.md", "music.md", "reading.md"]);
     const music = (getNode(root, "/about/music.md") as { content: string }).content;
     expect(music.split("\n").slice(0, 4)).toEqual(["# On repeat", "", "1. Suffer — Bex", "2. Choosin' Texas — Drake & Don Toliver [unreleased]"]);
-    expect(listDir(getNode(root, "/trash") as VDir)).toEqual(["token-coinflip.md"]);
+    expect(listDir(getNode(root, "/trash") as VDir)).toEqual(["token-coinflip.md", "widget-flashcards.md"]);
+    expect((getNode(root, "/trash/widget-flashcards.md") as { content: string }).content).not.toContain("repo:");
     expect((getNode(root, "/etc/hostname") as { content: string }).content).toBe("kalpkan.com\n");
     expect((getNode(root, "/etc/motd") as { content: string }).content).toContain("4 projects on the desk, 1 live");
     expect((getNode(root, "/.secret") as { content: string }).content).toContain("you found it");
