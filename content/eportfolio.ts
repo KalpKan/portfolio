@@ -36,6 +36,7 @@ export const TABS: readonly Tab[] = [
   { href: "/eportfolio/clarity", label: "CEL Project", principle: "Inquiry" },
   { href: "/eportfolio/reflection", label: "Learning & Reflection", principle: "Reflection" },
   { href: "/eportfolio/goals", label: "Goals", principle: "Integration" },
+  { href: "/eportfolio/beyond", label: "Beyond the Classroom" },
   { href: "/eportfolio/bibliography", label: "Bibliography" },
 ];
 
@@ -246,7 +247,7 @@ export const ARTIFACTS: readonly Artifact[] = [
       { label: "Open the PDF", href: "/eportfolio/Reflection_Infographic.pdf" },
       { label: "Read the context", href: "/eportfolio/reflection#showcase" },
     ],
-    cite: "Kansara, 2026a",
+    cite: "Kansara, 2026b",
   },
   {
     id: "pitch-deck",
@@ -467,6 +468,11 @@ export const ELSEWHERE: readonly { where: string; text: string }[] = [
 /** APA 7 reference list, alphabetical. `html` allows <em> and entities only; `href` is rendered after it (a URL as itself, a file on this site as "PDF"). */
 export const REFERENCES: readonly { key: string; html: string; href?: string }[] = [
   {
+    key: "Apple Music, n.d.",
+    html: "Apple Music. (n.d.). <em>Single artwork for &ldquo;Suffer,&rdquo; &ldquo;These Words&rdquo; and &ldquo;Sleep&rdquo;</em> [Digital images]. Apple.",
+    href: "https://music.apple.com",
+  },
+  {
     key: "Clarity team, 2026",
     html: "Clarity team. (2026). <em>Clarity logo</em> [Logo]. Western University.",
   },
@@ -476,13 +482,17 @@ export const REFERENCES: readonly { key: string; html: string; href?: string }[]
   },
   {
     key: "Kansara, 2026a",
-    html: "Kansara, K. (2026a). <em>From a rendering to a real build</em> [Infographic]. Formal reflection for Medical Sciences 4000E, Western University.",
-    href: "/eportfolio/Reflection_Infographic.pdf",
+    html: "Kansara, K. (2026a). <em>Curriculum vitae</em> [Unpublished document].",
+    href: "/eportfolio/Kalp_Kansara_CV.pdf",
   },
   {
     key: "Kansara, 2026b",
-    html: "Kansara, K. (2026b). <em>Curriculum vitae</em> [Unpublished document].",
-    href: "/eportfolio/Kalp_Kansara_CV.pdf",
+    html: "Kansara, K. (2026b). <em>From a rendering to a real build</em> [Infographic]. Formal reflection for Medical Sciences 4000E, Western University.",
+    href: "/eportfolio/Reflection_Infographic.pdf",
+  },
+  {
+    key: "Kansara, 2026c",
+    html: "Kansara, K. (2026c). <em>Personal photographs</em> [Photographs]. Personal collection.",
   },
   {
     key: "Kansara, Medeiros, Chao, & Batig, 2026",
@@ -498,6 +508,11 @@ export const REFERENCES: readonly { key: string; html: string; href?: string }[]
     key: "Medeiros, Kansara, Chao, & Batig, 2026",
     html: "Medeiros, K., Kansara, K., Chao, J., &amp; Batig, V. (2026). <em>Clarity: Joint inflammation, measured</em> [Pitch deck in preparation]. Western University.",
     href: "/eportfolio/Clarity_Pitch_Deck.pdf",
+  },
+  {
+    key: "Open Library, n.d.",
+    html: "Open Library. (n.d.). <em>Book cover images</em> [Digital images]. Internet Archive.",
+    href: "https://openlibrary.org",
   },
   {
     key: "Photograph of the Clarity team, 2026",

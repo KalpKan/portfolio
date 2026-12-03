@@ -28,8 +28,11 @@ import ClarityPage from "./clarity/page";
 import ReflectionPage from "./reflection/page";
 import GoalsPage from "./goals/page";
 import BibliographyPage from "./bibliography/page";
+import BeyondPage from "./beyond/page";
 import EpNav, { isCurrent } from "@/components/eportfolio/EpNav";
+import { loadProjects } from "@/lib/projects";
 import { ARTIFACTS, REFERENCES, TABS, PROFILE, SHOWCASE } from "@/content/eportfolio";
+import { ALL_SLOTS, HERO_LINE, HOBBIES, SHELF_LINE, SHOWING_UP, filled } from "@/content/eportfolio-beyond";
 
 const PUBLIC = path.resolve(__dirname, "..", "..", "public");
 const html = (el: React.ReactElement) => renderToStaticMarkup(el);
@@ -39,6 +42,7 @@ const PAGES: [string, () => React.ReactElement, string[]][] = [
   ["/eportfolio/clarity", () => <ClarityPage />, ["project", "artifacts", "learned", "went-well", "again", "gaps", "next"]],
   ["/eportfolio/reflection", () => <ReflectionPage />, ["philosophy", "showcase"]],
   ["/eportfolio/goals", () => <GoalsPage />, ["goals", "informed", "skills", "elsewhere"]],
+  ["/eportfolio/beyond", () => <BeyondPage />, ["fun", "made", "people", "shelf"]],
   ["/eportfolio/bibliography", () => <BibliographyPage />, ["references", "images"]],
 ];
 
@@ -47,9 +51,9 @@ function hrefs(markup: string): string[] {
 }
 
 describe("ePortfolio tabs", () => {
-  it("has the five tabs the guidebook asks for, each with a page", () => {
+  it("has the guidebook's tabs plus Beyond the Classroom (before Bibliography), each with a page", () => {
     expect(TABS.map((t) => t.href)).toEqual(PAGES.map(([href]) => href));
-    expect(TABS.map((t) => t.label)).toEqual(["Profile", "CEL Project", "Learning & Reflection", "Goals", "Bibliography"]);
+    expect(TABS.map((t) => t.label)).toEqual(["Profile", "CEL Project", "Learning & Reflection", "Goals", "Beyond the Classroom", "Bibliography"]);
   });
 
   it("the layout carries the nav, a skip link, the way back to the desk and the appearance switch", () => {
@@ -133,10 +137,12 @@ describe("ePortfolio links and files", () => {
 
   it("every same-site page link goes to a tab, an anchor on one, or the desk", () => {
     const tabs = new Set(TABS.map((t) => t.href));
+    const slugs = new Set(loadProjects().map((p) => p.slug));
     const pages = all.filter((h) => h.startsWith("/") && !/\.[a-z0-9]+$/i.test(h.split(/[?#]/)[0]) && !h.startsWith("/_next/"));
     for (const p of pages) {
       const base = p.split("#")[0];
-      expect(base === "/?desk" || tabs.has(base), p).toBe(true);
+      const caseStudy = /^\/projects\/([a-z0-9-]+)$/.exec(base);
+      expect(base === "/?desk" || tabs.has(base) || (caseStudy !== null && slugs.has(caseStudy[1])), p).toBe(true);
     }
   });
 
@@ -153,11 +159,53 @@ describe("ePortfolio links and files", () => {
 
   it("public/eportfolio holds only web images (≤ 300 KB), the PDFs (≤ 3 MB) and the logo", () => {
     const dir = path.join(PUBLIC, "eportfolio");
-    for (const f of readdirSync(dir).filter((n) => n !== ".DS_Store")) {
-      const ext = path.extname(f);
-      const size = statSync(path.join(dir, f)).size;
-      expect([".webp", ".pdf", ".svg"], f).toContain(ext);
+    const walk = (d: string): string[] =>
+      readdirSync(d, { withFileTypes: true }).flatMap((e) =>
+        e.name.startsWith(".") ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)],
+      );
+    for (const f of walk(dir)) {
+      const ext = path.extname(f).toLowerCase();
+      const size = statSync(f).size;
+      expect([".webp", ".jpg", ".jpeg", ".pdf", ".svg"], f).toContain(ext);
       expect(size, f).toBeLessThanOrEqual(ext === ".pdf" ? 3 * 1024 * 1024 : 300 * 1024);
     }
   });
 });
+
+describe("Beyond the Classroom", () => {
+  it("every photo slot with a src points at a file in public/, and has alt text", () => {
+    for (const slot of ALL_SLOTS) {
+      if (!slot.src) continue;
+      expect(existsSync(path.join(PUBLIC, slot.src)), slot.src).toBe(true);
+      expect(slot.alt.length, slot.src).toBeGreaterThan(10);
+    }
+    for (const slot of ALL_SLOTS) expect(slot.label.length).toBeGreaterThan(3);
+  });
+
+  it("an empty slot renders a labelled tinted frame, never an <img> without a source", () => {
+    const markup = html(<BeyondPage />);
+    expect(markup).toContain("data-placeholder");
+    expect(markup).toContain("Photo: me on the tennis court");
+    expect(markup).not.toMatch(/<img[^>]*src=""/);
+  });
+
+  it("lines Kalp has not written yet (TODO) never render", () => {
+    expect(filled("TODO(Kalp): later")).toBe(false);
+    expect(filled("  ")).toBe(false);
+    expect(filled("Real words.")).toBe(true);
+    for (const [, page] of PAGES) expect(html(page()), "TODO leaked").not.toMatch(/TODO/);
+    // and the filled ones do
+    const markup = html(<BeyondPage />).replace(/&#x27;/g, "'");
+    for (const h of HOBBIES) {
+      expect(markup).toContain(h.line);
+      if (filled(h.shows)) expect(markup).toContain(h.shows);
+    }
+    if (!filled(HERO_LINE)) expect(markup).not.toContain("ep-collage-line");
+    if (!filled(SHELF_LINE)) expect(markup).not.toContain(SHELF_LINE);
+  });
+
+  it("volunteering photo slots say no patients, residents or students", () => {
+    for (const s of SHOWING_UP) expect(s.photo.label, s.entry.slug).toMatch(/\(no /);
+  });
+});
+

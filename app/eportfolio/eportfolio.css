@@ -624,6 +624,279 @@
   margin: 0;
 }
 
+/* -------------------------------------------------- beyond the classroom */
+
+/* A photo, or a tinted frame naming the photo that goes there
+   (components/eportfolio/PhotoFrame.tsx). Tints are desk tokens; the label
+   is --ink-2 / --note-ink, AA on all three in both appearances. */
+.ep-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--pad);
+  min-height: 0;
+}
+.ep-photo img {
+  object-fit: cover;
+}
+.ep-photo--empty {
+  display: flex;
+  align-items: flex-end;
+  box-shadow: inset 0 0 0 1px var(--tint-08);
+}
+.ep-photo--paper {
+  background: var(--pad);
+}
+.ep-photo--sky {
+  background: linear-gradient(var(--cyan-wash), var(--cyan-wash)), var(--card);
+}
+.ep-photo--note {
+  background: var(--note);
+}
+.ep-photo-label {
+  margin: 12px;
+  font-family: var(--ep-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
+.ep-photo--note .ep-photo-label {
+  color: var(--note-ink);
+}
+
+.ep-collage {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: 200px 200px;
+  grid-template-areas:
+    "a a b b c c"
+    "a a d e e f";
+  gap: 12px;
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+.ep-collage-a { grid-area: a; }
+.ep-collage-b { grid-area: b; }
+.ep-collage-c { grid-area: c; }
+.ep-collage-d { grid-area: d; }
+.ep-collage-e { grid-area: e; }
+.ep-collage-f { grid-area: f; }
+.ep-collage-line {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  max-width: min(520px, 80%);
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: var(--frost-strong);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  font-family: var(--ep-serif);
+  font-size: clamp(20px, 2.4vw, 28px);
+  line-height: 1.25;
+}
+
+.ep-hobbies,
+.ep-made,
+.ep-people,
+.ep-shelf-row,
+.ep-tracks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ep-hobbies {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 32px 20px;
+}
+.ep-hobby .ep-h3,
+.ep-people .ep-h3 {
+  margin: 14px 0 4px;
+}
+.ep-hobby p,
+.ep-people p,
+.ep-made p {
+  margin: 0 0 6px;
+}
+.ep-shows {
+  font-size: 15px;
+  color: var(--ink-2);
+  padding-left: 12px;
+  border-left: 2px solid var(--teal);
+}
+
+.ep-made {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 28px;
+}
+.ep .ep-made-link {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+}
+.ep-made-link .ep-photo img {
+  transition: transform 220ms var(--ep-ease);
+}
+.ep-made-link:hover .ep-photo img,
+.ep-made-link:focus-visible .ep-photo img {
+  transform: scale(1.02);
+}
+.ep-made-name {
+  display: block;
+  margin: 14px 0 4px;
+  font-family: var(--ep-serif);
+  font-size: 22px;
+  font-weight: 600;
+}
+.ep-made p:not(.ep-quiet) {
+  font-size: 16px;
+}
+
+.ep-people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 32px;
+}
+.ep-people .ep-kicker {
+  text-transform: none;
+  margin-bottom: 6px;
+}
+
+.ep-shelves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 44px;
+}
+.ep-shelf {
+  margin-bottom: 28px;
+}
+.ep-shelf-title {
+  font-family: var(--ep-mono);
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  margin: 0 0 12px;
+}
+.ep-shelf-row {
+  display: flex;
+  gap: 16px;
+}
+.ep .ep-book {
+  display: block;
+  width: 120px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.ep-book img {
+  width: 120px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: var(--sh-md);
+  display: block;
+  transition: transform 220ms var(--ep-ease);
+}
+.ep-book:hover img,
+.ep-book:focus-visible img {
+  transform: translateY(-3px);
+}
+.ep-book-title {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.ep-book-meta {
+  display: block;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+.ep-tracks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+}
+.ep .ep-track {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.ep-track img {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  box-shadow: var(--sh-sm);
+  display: block;
+}
+.ep-track .ep-book-title {
+  margin-top: 0;
+}
+
+/* Profile teaser strip. */
+.ep-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 900px) {
+  .ep-hobbies {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ep-made {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .ep-collage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 260px 150px 150px 150px;
+    grid-template-areas:
+      "a a"
+      "b c"
+      "d e"
+      "f f";
+    gap: 8px;
+  }
+  .ep-collage-line {
+    position: static;
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+  .ep-hobbies {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 12px;
+  }
+  .ep-made,
+  .ep-people {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ep-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ep-shelf-row {
+    flex-wrap: wrap;
+  }
+  .ep .ep-book,
+  .ep-book img {
+    width: 100px;
+  }
+  .ep-book img {
+    height: 150px;
+  }
+}
+
 /* --------------------------------------------------------------- motion */
 
 @media (prefers-reduced-motion: no-preference) {

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { EpLink, Section } from "@/components/eportfolio/parts";
+import PhotoFrame, { TONES } from "@/components/eportfolio/PhotoFrame";
+import { TEASER_PHOTOS } from "@/content/eportfolio-beyond";
 import { ACCOMPLISHMENTS, OUTSIDE_CLASS, PRINCIPLES, PROFILE } from "@/content/eportfolio";
 
 export const metadata: Metadata = {
@@ -36,7 +38,23 @@ export default function ProfilePage() {
         </figure>
       </div>
 
-      <Section id="accomplishments" label="Key accomplishments" title="What I've done so far" index={1}>
+      <Section id="outside" label="Beyond the classroom" title="Outside class" index={1} wide>
+        <div className="ep-strip">
+          {TEASER_PHOTOS.map((p, i) => (
+            <PhotoFrame key={i} slot={p} tone={TONES[(i + 1) % TONES.length]} aspect="4 / 5" sizes="(max-width: 600px) 50vw, 260px" />
+          ))}
+        </div>
+        <p>
+          I volunteer at Hospice Vaughan and at Victoria Hospital in London, I lifeguard and teach swimming, and I tutor. {OUTSIDE_CLASS}
+        </p>
+        <p className="ep-actions">
+          <Link href="/eportfolio/beyond" className="ep-button">
+            Beyond the Classroom <span aria-hidden="true">→</span>
+          </Link>
+        </p>
+      </Section>
+
+      <Section id="accomplishments" label="Key accomplishments" title="What I've done so far" index={2}>
         <div className="ep-groups">
           {ACCOMPLISHMENTS.map((g) => (
             <div key={g.heading}>
@@ -54,7 +72,7 @@ export default function ProfilePage() {
         </div>
       </Section>
 
-      <Section id="cv" label="Curriculum vitae" title="Brief CV" index={2}>
+      <Section id="cv" label="Curriculum vitae" title="Brief CV" index={3}>
         <div className="ep-cv">
           <EpLink href={PROFILE.cv.href} className="ep-thumb">
             <Image src={PROFILE.cv.preview.src} alt={PROFILE.cv.preview.alt} sizes="200px" placeholder="blur" />
@@ -72,7 +90,7 @@ export default function ProfilePage() {
         </div>
       </Section>
 
-      <Section id="principles" label="How this portfolio works" title="Inquiry, reflection, integration" index={3}>
+      <Section id="principles" label="How this portfolio works" title="Inquiry, reflection, integration" index={4}>
         <p>
           The portfolio is built around the three ideas the course guidebook asks for (Eynon &amp; Gambino, 2017; Western University, 2026). Each one has its own tab.
         </p>
@@ -87,16 +105,6 @@ export default function ProfilePage() {
         </ul>
       </Section>
 
-      <Section id="outside" label="Outside the course" title="The rest of my week" index={4}>
-        <p>
-          I volunteer at Hospice Vaughan and at Victoria Hospital in London, I lifeguard and teach swimming, and I tutor. {OUTSIDE_CLASS}
-        </p>
-        <p className="ep-quiet">
-          More of my projects, research and interests live on{" "}
-          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full load, so the desk's pre-paint boot script sees ?desk */}
-          <a href="/?desk">my desk at kalpkan.com</a>.
-        </p>
-      </Section>
     </>
   );
 }
