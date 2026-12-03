@@ -848,3 +848,21 @@ button.kos-now[data-paused="true"] .bar i {
     transition: none;
   }
 }
+
+/* Trash list picture slots (ScrappedGlyph.tsx): the drawing centred on the row chip */
+.kos-row--icon.kos-scrap-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cyan);
+  background: var(--pad);
+  box-shadow: inset 0 0 0 1px var(--tint-06);
+}
+.kos-scrap-glyph svg {
+  width: 24px;
+  height: 24px;
+}
+.kos-sheet-body .kos-scrap-glyph svg {
+  width: 34px;
+  height: 34px;
+}
