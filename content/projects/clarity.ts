@@ -19,6 +19,7 @@ const clarity: CaseStudy = {
     "In progress: a portable joint-imaging concept that tells a bleed into a joint from inflammation at the bedside, built with my Med Sci 4000E team for Dr. Aaron Fenster at Robarts.",
   hero: {
     src: home,
+    tone: "document",
     alt: "Screenshot of the Clarity team site: the headline 'Two different problems. One swollen knee.' beside a line drawing of a knee with two labels, Bleed and Inflammation",
     caption: "The Clarity team site, opening screen. A flare and a bleed look the same from the outside.",
   },
@@ -61,11 +62,13 @@ const clarity: CaseStudy = {
     items: [
       {
         src: device,
+        tone: "document",
         alt: "Screenshot of the device section of the Clarity site: a concept rendering of a grey knit knee sleeve with a teal strap and a round white sensor puck, a facts card, and three more concept renderings below",
         caption: "The device section of the team site. These are concept renderings of the sleeve and puck, not a built prototype.",
       },
       {
         src: timeline,
+        tone: "document",
         alt: "Screenshot of the Clarity timeline, September 2026 to April 2027: course deadlines as orange diamonds and internal milestones as dark bars, from scoping through the modality decision and prototype build to pitch rehearsals",
         caption: "The plan, September 2026 to April 2027. Final deliverable April 2, pitch April 5 to 7, 2027.",
       },
