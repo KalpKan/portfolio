@@ -59,7 +59,8 @@ export type DiagramId =
   | "unpark"
   | "rc-car"
   | "porsche-pcb-keychain"
-  | "eeg";
+  | "eeg"
+  | "clarity";
 
 export type Step = { title: string; body: string };
 
@@ -88,7 +89,7 @@ export type CaseStudy = {
   /**
    * Documents appended to the status line as links, e.g. a pitch deck under
    * public/docs/ (`{ label: "Pitch deck (PDF)", href: "/docs/x.pdf" }`).
-   * Local paths only; nothing here is a secret or a private file.
+   * Local paths only, plus the one public Clarity team site; nothing here is a secret or a private file.
    */
   links?: { label: string; href: string }[];
   /**

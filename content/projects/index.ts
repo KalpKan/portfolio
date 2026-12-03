@@ -3,6 +3,7 @@ import unpark from "./unpark";
 import rcCar from "./rc-car";
 import porschePcbKeychain from "./porsche-pcb-keychain";
 import eeg from "./eeg";
+import clarity from "./clarity";
 
 /**
  * Every case study, keyed by registry slug. content/case-study.test.ts checks
@@ -17,6 +18,7 @@ export const caseStudies: Record<string, CaseStudy> = {
   [rcCar.slug]: rcCar,
   [porschePcbKeychain.slug]: porschePcbKeychain,
   [eeg.slug]: eeg,
+  [clarity.slug]: clarity,
 };
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {

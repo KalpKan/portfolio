@@ -28,6 +28,7 @@ const COVERS = {
   sift: { src: img("sift", "hero.webp"), crop: { left: 100, top: 0, width: 960, height: 720 } },
   unpark: { src: img("unpark", "enclosure-render.webp"), crop: { left: 140, top: 0, width: 960, height: 720 } },
   "rc-car": { src: img("rc-car", "front.webp"), crop: { left: 0, top: 290, width: 608, height: 456 } },
+  clarity: { src: img("clarity", "site-home.webp"), crop: { left: 700, top: 60, width: 880, height: 660 } },
   eeg: { src: img("eeg", "simulation.webp") },
   "porsche-pcb-keychain": { src: img("porsche-pcb-keychain", "render-both.webp"), crop: { left: 240, top: 60, width: 1120, height: 840 } },
 };

@@ -166,6 +166,20 @@
       "hero": null
     },
     {
+      "slug": "clarity",
+      "name": "Clarity",
+      "tagline": "In progress: my Med Sci 4000E team project with Kathryn, Jessie and Vitalina, a portable knee-sleeve concept that tells a joint bleed from inflammation at the bedside, with Aaron Fenster at Robarts.",
+      "type": "showcase",
+      "status": "live",
+      "repo": null,
+      "tags": [
+        "Medical device",
+        "Ultrasound",
+        "Team project"
+      ],
+      "hero": null
+    },
+    {
       "slug": "eeg",
       "name": "DIY EEG",
       "tagline": "Under construction: a home-built EEG front end; the schematic and LTspice simulation are done, the board and firmware are next.",

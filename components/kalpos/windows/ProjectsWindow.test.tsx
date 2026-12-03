@@ -24,8 +24,8 @@ describe("Projects window (card 2d)", () => {
   it("lists the five filters with real counts and the header count", () => {
     const { container, unmount } = mount();
     const rows = [...container.querySelectorAll(".kos-filter")].map((b) => b.textContent);
-    expect(rows).toEqual(["All12", "Live signal8", "Hardware5", "Case studies4", "Coming0"]);
-    expect(container.querySelector(".kos-main-count")?.textContent).toBe("12 items, 8 live");
+    expect(rows).toEqual(["All13", "Live signal8", "Hardware5", "Case studies5", "Coming0"]);
+    expect(container.querySelector(".kos-main-count")?.textContent).toBe("13 items, 8 live");
     expect(container.querySelector(".kos-sidebar-foot")?.textContent).toContain("checking");
     unmount();
   });
@@ -35,7 +35,7 @@ describe("Projects window (card 2d)", () => {
     click([...container.querySelectorAll(".kos-filter")][3]);
     const names = [...container.querySelectorAll(".kos-tile-name")].map((n) => n.textContent);
     expect(names).toContain("DIY EEG");
-    expect(names.length).toBe(4);
+    expect(names.length).toBe(5);
     click([...container.querySelectorAll(".kos-filter")][4]);
     expect(container.querySelectorAll(".kos-tile-name").length).toBe(0);
     unmount();
@@ -57,7 +57,7 @@ describe("Projects window (card 2d)", () => {
   it("every tile shows a picture and keeps its status pill over it", () => {
     const { container, unmount } = mount();
     const arts = [...container.querySelectorAll(".kos-tile-art")];
-    expect(arts.length).toBe(12);
+    expect(arts.length).toBe(13);
     for (const art of arts) {
       const img = art.querySelector("img.kos-pic");
       expect(img).not.toBeNull();

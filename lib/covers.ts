@@ -21,6 +21,7 @@ export const RASTER_COVERS = new Set([
   "rc-car",
   "porsche-pcb-keychain",
   "eeg",
+  "clarity",
 ]);
 
 export type Cover = { kind: "image"; src: string };

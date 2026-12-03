@@ -57,13 +57,13 @@ describe("showcase registry <-> content", () => {
     }
   });
 
-  it("status links point at committed files under public/ (a pitch deck, never a secret or a remote URL)", () => {
+  it("status links point at committed files under public/ (a pitch deck, or the Clarity team site; never a secret)", () => {
     const pub = path.resolve(__dirname, "..", "public");
     for (const c of Object.values(caseStudies)) {
       for (const l of c.links ?? []) {
         expect(l.label.length, c.slug).toBeGreaterThan(0);
-        expect(l.href, `${c.slug} ${l.href}`).toMatch(/^\/docs\/[\w.-]+\.pdf$/);
-        expect(existsSync(path.join(pub, l.href)), `${c.slug} ${l.href} is not in public/`).toBe(true);
+        expect(l.href, `${c.slug} ${l.href}`).toMatch(/^(\/docs\/[\w.-]+\.pdf|https:\/\/clarity-murex-nine\.vercel\.app)$/);
+        if (l.href.startsWith("/")) expect(existsSync(path.join(pub, l.href)), `${c.slug} ${l.href} is not in public/`).toBe(true);
       }
     }
   });
