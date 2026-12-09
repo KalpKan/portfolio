@@ -164,14 +164,14 @@ describe("Phone: the personal shelves (T6.9)", () => {
     unmount();
   });
 
-  it("opens the Hobbies sheet with the drawn list, and badges the folder", () => {
+  it("opens the Hobbies sheet with the pinboard, and badges the folder", () => {
     const { container, unmount } = mount({ site: { ...site, hobbies } });
     const folders = [...container.querySelectorAll(".kos-phone-grid button")];
     expect(folders[2].textContent?.trim()).toBe("01Hobbies");
     click(folders[2] as HTMLButtonElement);
     expect(container.querySelector(".kos-sheet-head b")?.textContent).toBe("Hobbies");
     expect(container.querySelector(".kos-sheet-body .kos-hobbies b")?.textContent).toBe("Swimming");
-    expect(container.querySelector(".kos-sheet-body .kos-hobby-glyph svg")).not.toBeNull();
+    expect(container.querySelector(".kos-sheet-body .kos-print .kos-hobby-art svg")).not.toBeNull();
     unmount();
   });
 });

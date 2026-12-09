@@ -100,9 +100,16 @@ export function readingText(reading: readonly Book[], recentlyRead: readonly Boo
   return out.join("\n");
 }
 
-/** One hobby as its own .md file: the name, Kalp's line, nothing else. */
+/**
+ * One hobby as its own .md file: the name, Kalp's line, his optional extra
+ * line, then the stickers' facts and the link when there are any.
+ */
 export function hobbyText(h: Hobby): string {
-  return [`# ${h.name}`, "", h.line].join("\n");
+  const out = [`# ${h.name}`, "", h.line];
+  if (h.more) out.push("", h.more);
+  const facts = [...(h.stats ?? []), ...(h.link ? [h.link.href] : [])];
+  if (facts.length) out.push("", facts.join(" · "));
+  return out.join("\n");
 }
 
 /** One research entry as its own .md file: title, role/where/status, then the description. */

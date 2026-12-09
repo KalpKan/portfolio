@@ -47,7 +47,7 @@ const WIDTH: Record<string, number> = {
   outside: 620,
   about: 520,
   contact: 520,
-  hobbies: 520,
+  hobbies: 680,
   reading: 470,
   trash: 520,
   music: 520,

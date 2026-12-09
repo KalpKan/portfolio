@@ -96,19 +96,76 @@ export const FAVOURITES: readonly Book[] = [
 ];
 
 /**
- * One hobby: `slug` picks the drawn mini-glyph (components/kalpos/HobbyGlyph)
- * and names the terminal's /hobbies/<slug>.md, `line` is Kalp's own sentence.
+ * One hobby, as a card in the Hobbies window (a pinboard of photos), a row on
+ * the phone sheet and the terminal's /hobbies/<slug>.md.
+ *
+ *  - slug:  names /hobbies/<slug>.md and picks the drawn art
+ *           (components/kalpos/HobbyGlyph) used while there is no photo.
+ *  - line:  Kalp's own sentence or two. Only facts he has given.
+ *  - photo: a real picture. Drop the file at public/images/hobbies/<slug>.webp
+ *           (scripts/hobby-photos.mjs makes one from ~/Desktop/eportfolio-photos)
+ *           and add `photo: { src: "/images/hobbies/<slug>.webp", alt: "..." }`.
+ *           Without it the card shows the drawn art on its own colour.
+ *  - stats: small stickers on the picture. Facts only, never a repeat of `line`.
+ *  - link:  one link under the line (opens in a new tab).
+ *  - more:  an optional extra line in Kalp's words; renders only when filled.
  */
-export type Hobby = { slug: HobbyGlyphId; name: string; line: string };
+export type Hobby = {
+  slug: HobbyGlyphId;
+  name: string;
+  line: string;
+  photo?: { src: string; alt: string };
+  stats?: readonly string[];
+  link?: { label: string; href: string };
+  more?: string;
+};
 export type HobbyGlyphId = "swimming" | "tennis" | "sim-racing" | "clash-royale" | "reselling";
 
 /** What Kalp does when he is not at the desk. */
 export const HOBBIES: readonly Hobby[] = [
-  { slug: "swimming", name: "Swimming", line: "I love swimming." },
-  { slug: "tennis", name: "Tennis", line: "And playing tennis." },
-  { slug: "sim-racing", name: "Sim racing", line: "Really into sim racing." },
-  { slug: "clash-royale", name: "Clash Royale", line: "Ten years in, 14K trophies." },
-  { slug: "reselling", name: "Reselling", line: "Clothing and shoes. I love the hunt." },
+  {
+    slug: "swimming",
+    name: "Swimming",
+    line: "I love swimming. It turned into a job: lifeguard and swim instructor with the City of Toronto.",
+    stats: ["lifeguarding since Jan 2023"],
+    // TODO(Kalp): an extra line in your own words, if you want one.
+    more: "",
+  },
+  {
+    slug: "clash-royale",
+    name: "Clash Royale",
+    line: "Ten years in. I built the Emote Detector because of it.",
+    photo: {
+      src: "/images/hobbies/clash-royale.webp",
+      alt: "Screenshot of the Emote Detector, the Clash Royale web app I built: a dark page with the title, a Start camera button and three gestures, Thumbs Up, Goblin Muscle and Princess Yawn",
+    },
+    stats: ["14K trophies"],
+    link: { label: "emotes.kalpkan.com", href: "https://emotes.kalpkan.com" },
+    // TODO(Kalp): an extra line in your own words, if you want one.
+    more: "",
+  },
+  {
+    slug: "tennis",
+    name: "Tennis",
+    line: "I love playing tennis.",
+    // TODO(Kalp): an extra line in your own words, if you want one.
+    more: "",
+  },
+  {
+    slug: "sim-racing",
+    name: "Sim racing",
+    line: "Really into sim racing.",
+    // TODO(Kalp): an extra line in your own words, if you want one.
+    more: "",
+  },
+  {
+    slug: "reselling",
+    name: "Reselling",
+    line: "Clothing and shoes. I love the hunt. KK Sneaks is my resale side business: sneakers and streetwear on StockX, eBay and Marketplace.",
+    stats: ["selling since 2019", "$10K+ in sales"],
+    // TODO(Kalp): an extra line in your own words, if you want one.
+    more: "",
+  },
 ];
 
 /**

@@ -194,6 +194,24 @@
   --note-hi: light-dark(#fff6d6, #6b5d33);
   --note-ink: #201e1d;
   --note-ink: light-dark(#201e1d, #f3e9c6);
+  /* Hobbies pinboard (2026-12-08). A print is an object, like a book jacket:
+     off-white in light, the same print slightly dimmed in dark, so its caption
+     keeps one ink (#201e1d on #e6e2dc is 13.6:1, #57534f on it 6.0:1). The
+     stickers are the note's paper. The art grounds are the desk's own
+     accents, fixed in both appearances because they sit on the print. */
+  --print: #fffdfa;
+  --print: light-dark(#fffdfa, #e6e2dc);
+  --print-ink: #201e1d;
+  --print-ink-2: #57534f;
+  --print-link: #006786;
+  --sticker: #f6e7ae;
+  --sticker-ink: #201e1d;
+  --art-ink-on-dark: #ffffff;
+  --art-swimming: #0088b0;
+  --art-tennis: #f6e7ae;
+  --art-sim-racing: #201e1d;
+  --art-clash-royale: #006786;
+  --art-reselling: #d6006c;
   /* Drawn marks on a tile: ▲ case study, the dock's running dot. */
   --mark: #444141;
   --mark: light-dark(#444141, #c6c2c2);

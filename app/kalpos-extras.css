@@ -780,45 +780,176 @@ button.kos-now[data-paused="true"] .bar i {
   opacity: 0.6;
 }
 
-/* ------------------------------------------------- Hobbies list (T6.9) */
+/* ------------------------------------------ Hobbies pinboard (2026-12-08) */
 
-/* Two columns on the desk (the window is 460 px), one on the phone sheet.
-   Each row is a drawn chip (HobbyGlyph.tsx) with the name over Kalp's line. */
+/* Kalp: "It literally has nothing eye catching in there... put some actual
+   pictures". The window body is a small board (the desk's own 22 px dots);
+   each hobby is a print pinned at a slight angle (--tilt, set per card in
+   HobbiesWindow.tsx), a 4:3 picture over a handwritten-style caption strip.
+   The first two prints are the large row (three of six columns each), the
+   rest sit three across. Hover or focus inside straightens and lifts a print
+   on the one geometry curve; under reduced motion nothing moves. */
+.kos-hobbies-body {
+  background-image: radial-gradient(var(--dot) 1.1px, transparent 1.3px);
+  background-size: 22px 22px;
+  padding: 22px 24px 28px;
+}
 .kos-hobbies {
   margin: 0;
   padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px 20px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 24px 20px;
+  align-items: start;
 }
-.kos-hobbies li {
-  display: flex;
-  gap: 11px;
-  align-items: flex-start;
+.kos-print {
+  grid-column: span 2;
+  position: relative;
   min-width: 0;
+  padding: 8px 8px 12px;
+  border-radius: 3px;
+  background: var(--print);
+  color: var(--print-ink);
+  box-shadow: var(--sh-sm), var(--sh-md);
+  transform: rotate(var(--tilt, 0deg));
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 180ms ease;
 }
-.kos-hobbies b {
+.kos-print:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+.kos-print:hover,
+.kos-print:focus-within {
+  z-index: 1;
+  transform: translateY(-4px) rotate(0deg);
+  box-shadow: var(--sh-sm), var(--sh-lg);
+}
+.kos-print-pic {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 2px;
+  background: var(--art-sim-racing);
+}
+.kos-print-pic img {
   display: block;
-  font: 600 13.5px/1.25 var(--font-system);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2px;
 }
-.kos-hobbies small {
+.kos-print-caption {
+  padding: 10px 4px 0;
+}
+.kos-print-caption b {
   display: block;
-  margin-top: 2px;
-  font: 400 12.5px/1.4 var(--font-system);
-  opacity: 0.6;
+  font: 600 14px/1.25 var(--font-system);
+  letter-spacing: -0.005em;
 }
-.kos-hobby-glyph {
-  flex: none;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--pad);
-  color: var(--cyan);
-  display: flex;
+.kos-print-caption small {
+  display: block;
+  margin-top: 3px;
+  font: 400 12.5px/1.45 var(--font-system);
+  color: var(--print-ink-2);
+}
+.kos-print-caption .kos-print-more {
+  margin-top: 6px;
+}
+.kos-body .kos-print-link {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  box-shadow: inset 0 0 0 1px var(--tint-06);
+  gap: 4px;
+  margin-top: 6px;
+  font: 600 12px/1.3 var(--font-system);
+  color: var(--print-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  border-radius: 3px;
+}
+.kos-body .kos-print-link:hover {
+  color: var(--print-ink);
+}
+.kos-print-link:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+/* Facts as stickers on the picture's top edge: the note's paper, a little
+   crooked, each a fact the caption does not already say. */
+.kos-stickers {
+  position: absolute;
+  top: -9px;
+  right: -7px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+.kos-sticker {
+  padding: 4px 8px 4px;
+  border-radius: 3px;
+  background: var(--sticker);
+  color: var(--sticker-ink);
+  font: 600 11.5px/1.2 var(--font-system);
+  white-space: nowrap;
+  box-shadow: var(--sh-sm);
+  transform: rotate(3deg);
+}
+.kos-sticker:nth-child(2) {
+  transform: rotate(-2.5deg) translateX(-6px);
+}
+
+/* The picture until a real photo exists: the hobby's drawing, large, on its
+   own colour over a little of its scenery (lane ropes, court lines, a
+   chequered band, a tag's stitching and barcode; HobbyGlyph.tsx). */
+.kos-hobby-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+  background: var(--art-bg);
+  color: var(--art-ink-on-dark);
+}
+.kos-hobby-art--swimming {
+  --art-bg: var(--art-swimming);
+}
+.kos-hobby-art--tennis {
+  --art-bg: var(--art-tennis);
+  color: var(--print-ink);
+}
+.kos-hobby-art--sim-racing {
+  --art-bg: var(--art-sim-racing);
+}
+.kos-hobby-art--clash-royale {
+  --art-bg: var(--art-clash-royale);
+}
+.kos-hobby-art--reselling {
+  --art-bg: var(--art-reselling);
+}
+.kos-hobby-art-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.kos-hobby-art-mark {
+  position: relative;
+  width: 40%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.kos-hobby-art-ghost {
+  position: absolute;
+  right: -30%;
+  bottom: -42%;
+  width: 95%;
+  height: auto;
+  aspect-ratio: 1;
+  opacity: 0.16;
+  transform: rotate(-14deg);
 }
 
 /* ------------------------------------------------------- phone variants */
@@ -829,9 +960,20 @@ button.kos-now[data-paused="true"] .bar i {
     width: 100%;
     box-sizing: border-box;
   }
+  .kos-phone .kos-hobbies-body {
+    padding: 14px 4px 28px;
+    background-image: none;
+  }
   .kos-phone .kos-hobbies {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 14px;
+  }
+  .kos-phone .kos-print {
+    grid-column: span 1;
+  }
+  .kos-phone .kos-print:nth-child(-n + 2),
+  .kos-phone .kos-print:last-child:nth-child(odd) {
+    grid-column: span 2;
   }
   .kos-reading-win {
     gap: 16px;
@@ -846,6 +988,13 @@ button.kos-now[data-paused="true"] .bar i {
   .kos-reading,
   .kos-shelf .kos-book {
     transition: none;
+  }
+  .kos-print {
+    transition: none;
+  }
+  .kos-print:hover,
+  .kos-print:focus-within {
+    transform: rotate(var(--tilt, 0deg));
   }
 }
 

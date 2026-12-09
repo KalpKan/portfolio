@@ -1,12 +1,12 @@
 import type { HobbyGlyphId } from "@/lib/site";
 
 /*
- * The Hobbies list's mini-glyphs (2026-09-21, "start populating hobbies"):
- * one original line drawing per hobby, never an emoji and never a borrowed
- * asset. Each is a 26 × 26 stroke drawing on a 34 px chip (the CSS class
- * .kos-hobby-glyph), in the desk's cyan over the pad grey, so the list reads
- * as one family with the Trash basket and the Contact envelope: drawn, not
- * iconography from a set.
+ * The hobby drawings (2026-09-21, "start populating hobbies"): one original
+ * line drawing per hobby, never an emoji and never a borrowed asset, on a
+ * 26 × 26 grid. Since 2026-12-08 they are drawn large on each hobby's own
+ * colour as the Hobbies pinboard's picture until Kalp adds a real photo
+ * (HobbyArt below), so the board reads as one family with the Trash basket
+ * and the Contact envelope: drawn, not iconography from a set.
  *
  * Swimming: a head over a windmilling arm with two water lines under it.
  * Tennis:   a strung racket at an angle with the ball leaving it.
@@ -18,7 +18,7 @@ import type { HobbyGlyphId } from "@/lib/site";
 
 const S = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
-function Drawing({ id }: { id: HobbyGlyphId }) {
+export function HobbyDrawing({ id }: { id: HobbyGlyphId }) {
   switch (id) {
     case "swimming":
       return (
@@ -70,12 +70,83 @@ function Drawing({ id }: { id: HobbyGlyphId }) {
   }
 }
 
-/** One hobby's chip: the drawing on the pad-grey rounded square. */
-export default function HobbyGlyph({ id }: { id: HobbyGlyphId }) {
+/**
+ * The ground under each large drawing: a little of the place the hobby happens,
+ * drawn in the same line idiom on a 4:3 grid (120 × 90). The pool's lane ropes,
+ * the court's lines from above, a chequered band, a price tag's stitched edge
+ * and barcode. Clash Royale has a real picture, so it keeps the plain
+ * watermark if its photo is ever removed.
+ */
+function Scenery({ id }: { id: HobbyGlyphId }) {
+  const line = { fill: "none", stroke: "currentColor", strokeLinecap: "round", strokeLinejoin: "round" } as const;
+  switch (id) {
+    case "swimming": {
+      const floats = (y: number) =>
+        Array.from({ length: 21 }, (_, i) => <circle key={`${y}-${i}`} cx={i * 6 + 1} cy={y} r={1.5} fill="currentColor" />);
+      return (
+        <g opacity={0.32}>
+          {floats(14)}
+          {floats(78)}
+          <path d="M0 34 h120 M0 58 h120" {...line} strokeWidth={0.6} opacity={0.6} />
+        </g>
+      );
+    }
+    case "tennis":
+      return (
+        <g {...line} strokeWidth={0.9} opacity={0.26}>
+          <rect x="10" y="-6" width="100" height="102" />
+          <path d="M24 -6 V96 M96 -6 V96 M24 22 H96 M24 68 H96 M60 22 V68" />
+          <path d="M6 45 H114" strokeDasharray="2 2" strokeWidth={1.2} />
+        </g>
+      );
+    case "sim-racing":
+      return (
+        <g fill="currentColor">
+          <g opacity={0.85}>
+            {Array.from({ length: 40 }, (_, i) => (
+              <rect key={i} x={(i % 20) * 6} y={78 + Math.floor(i / 20) * 6} width={6} height={6} opacity={(i + Math.floor(i / 20)) % 2 ? 0 : 1} />
+            ))}
+          </g>
+          <path d="M-4 66 C 30 60, 52 22, 124 18" {...line} strokeWidth={0.8} strokeDasharray="3 3" opacity={0.35} />
+        </g>
+      );
+    case "reselling":
+      return (
+        <g opacity={0.34}>
+          <rect x="5" y="5" width="110" height="80" rx="4" {...line} strokeWidth={0.8} strokeDasharray="2.5 2.5" />
+          <g fill="currentColor">
+            {[0, 2, 3, 5, 8, 9, 11, 14, 15, 17, 19, 20, 23].map((x, i) => (
+              <rect key={x} x={86 + x} y={64} width={i % 3 === 0 ? 1.6 : 0.8} height={14} />
+            ))}
+          </g>
+        </g>
+      );
+    default:
+      return null;
+  }
+}
+
+/**
+ * The picture a hobby card shows until Kalp adds a real photo (2026-12-08):
+ * the same drawing, large, on the hobby's own colour over a little of its
+ * scenery (or, for a hobby with no scenery, a much bigger copy bleeding off
+ * the corner). Decorative only: the card's name and line carry the meaning,
+ * so it is hidden from assistive tech.
+ */
+export function HobbyArt({ id }: { id: HobbyGlyphId }) {
   return (
-    <span className="kos-hobby-glyph" aria-hidden>
-      <svg viewBox="0 0 26 26" width="26" height="26" focusable="false">
-        <Drawing id={id} />
+    <span className={`kos-hobby-art kos-hobby-art--${id}`} aria-hidden>
+      {id === "clash-royale" ? (
+        <svg className="kos-hobby-art-ghost" viewBox="0 0 26 26" focusable="false">
+          <HobbyDrawing id={id} />
+        </svg>
+      ) : (
+        <svg className="kos-hobby-art-scene" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <Scenery id={id} />
+        </svg>
+      )}
+      <svg className="kos-hobby-art-mark" viewBox="0 0 26 26" focusable="false">
+        <HobbyDrawing id={id} />
       </svg>
     </span>
   );
