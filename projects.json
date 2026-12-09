@@ -51,7 +51,7 @@
     {
       "slug": "plantit",
       "name": "Plant It",
-      "tagline": "Yash and I built a plant waterer that identifies your plant from a photo, looks up its care, and waters each plant to its own soil-moisture level.",
+      "tagline": "A friend and I built a plant waterer that identifies your plant from a photo, looks up its care, and waters each plant to its own soil-moisture level.",
       "type": "app",
       "status": "live",
       "repo": "https://github.com/KalpKan/PlantWater",
@@ -69,7 +69,7 @@
     {
       "slug": "pushups",
       "name": "Pushup Form Tracker",
-      "tagline": "My first AI project: Yash and I gathered our own pushup data, trained a model on it, and now the webcam counts your reps and grades your form in the browser.",
+      "tagline": "My first AI project: A friend and I gathered our own pushup data, trained a model on it, and now the webcam counts your reps and grades your form in the browser.",
       "type": "app",
       "status": "live",
       "url": "https://pushups.kalpkan.com",
@@ -152,7 +152,7 @@
     {
       "slug": "porsche-pcb-keychain",
       "name": "Porsche PCB keychain",
-      "tagline": "One of my first PCB designs, made for Yash's birthday: a keychain-sized board with a Porsche cut through it, USB-C, and three LEDs underneath so the Porsche glows when you plug it into your phone.",
+      "tagline": "One of my first PCB designs, made for a friend's birthday: a keychain-sized board with a Porsche cut through it, USB-C, and three LEDs underneath so the Porsche glows when you plug it into your phone.",
       "type": "showcase",
       "status": "live",
       "repo": null,
@@ -168,7 +168,7 @@
     {
       "slug": "clarity",
       "name": "Clarity",
-      "tagline": "In progress: my Med Sci 4000E team project with Kathryn, Jessie and Vitalina, a portable knee-sleeve concept that tells a joint bleed from inflammation at the bedside, with Aaron Fenster at Robarts.",
+      "tagline": "In progress: my Med Sci 4000E team project, a portable knee-sleeve concept that tells a joint bleed from inflammation at the bedside, with a research partner at Robarts.",
       "type": "showcase",
       "status": "live",
       "repo": null,

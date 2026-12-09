@@ -3,6 +3,8 @@ import { loadProjects } from "@/lib/projects";
 import { caseStudies } from "@/content/projects";
 import { buildVfs, getNode, type VDir } from "@/lib/vfs";
 import { SITE } from "@/lib/site";
+import { RESEARCH, RESEARCH_HEADER } from "@/lib/research";
+import { OUTSIDE } from "@/lib/outside";
 
 // Kalp's own words (docs/content/project-descriptions.md, 2026-09-20) are the
 // source of truth for the taglines and the case-study prose. These pin the
@@ -21,7 +23,7 @@ describe("Kalp's descriptions are what the pages say", () => {
     expect(all).toContain("keychain");
     expect(all).toContain("usb-c");
     expect(all).toMatch(/three leds/);
-    expect(all).toContain("yash");
+    expect(all).toContain("a friend's birthday");
     expect(all).not.toMatch(/basketball|player|dunk/);
     const c = caseStudies["porsche-pcb-keychain"];
     expect(JSON.stringify(c).toLowerCase()).not.toMatch(/basketball|dunk/);
@@ -72,5 +74,25 @@ describe("the Porsche diagram's node text fits its 196 px box", () => {
       }
     }
     expect(JSON.stringify(DIAGRAMS["porsche-pcb-keychain"]).toLowerCase()).not.toMatch(/player|ball/);
+  });
+});
+
+// Kalp, 2026-12-08: "keep the information just related to the project and not
+// other people". No collaborator, teammate, friend or supervisor is named in
+// anything the desk renders.
+describe("no other person is named in the visible copy", () => {
+  it("keeps names out of research, involvement, taglines, case studies and hobbies", () => {
+    const visible = JSON.stringify([
+      RESEARCH_HEADER,
+      RESEARCH,
+      OUTSIDE,
+      loadProjects(),
+      Object.values(caseStudies),
+      SITE.hobbies,
+    ]);
+    expect(visible).not.toMatch(
+      /Malin|Daunt|Hezekiah|Boutet|Karas|Pearce|Pyne|Yash|Fenster|Kathryn|Jessie|Vitalina|Ishpreet|Panchal|\bDr\./,
+    );
+    expect(RESEARCH_HEADER).toContain("NeuroImprint Lab");
   });
 });

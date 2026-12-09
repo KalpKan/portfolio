@@ -16,7 +16,7 @@ const clarity: CaseStudy = {
   kicker: "Medical device concept · Team project · Med Sci 4000E · 2026 to 2027",
   title: "Clarity",
   lede:
-    "In progress: a portable joint-imaging concept that tells a bleed into a joint from inflammation at the bedside, built with my Med Sci 4000E team for Dr. Aaron Fenster at Robarts.",
+    "In progress: a portable joint-imaging concept that tells a bleed into a joint from inflammation at the bedside, built with my Med Sci 4000E team for a research partner at Robarts.",
   hero: {
     src: home,
     tone: "document",
@@ -38,7 +38,7 @@ const clarity: CaseStudy = {
       {
         title: "Several kinds of sensing",
         body:
-          "The current primary modality is 3D ultrasound together with near-infrared (NIR) and temperature sensors. Dr. Fenster's lab at Robarts already works on 3D ultrasound, and the plan builds on that. The team's modality decision is scheduled for mid-December, so this can still change.",
+          "The current primary modality is 3D ultrasound together with near-infrared (NIR) and temperature sensors. Our partner lab at Robarts already works on 3D ultrasound, and the plan builds on that. The team's modality decision is scheduled for mid-December, so this can still change.",
       },
       {
         title: "An answer in the same visit",
@@ -84,7 +84,7 @@ const clarity: CaseStudy = {
   ],
   repo: null,
   status:
-    "Under construction · Team project for Med Sci 4000E (Industry / Entrepreneurship stream, Western University) with Kathryn, Jessie, Vitalina and me, partner Dr. Aaron Fenster at Robarts · Concept and plan stage, no working prototype yet · Final deliverable due April 2, 2027",
+    "Under construction · Team project for Med Sci 4000E (Industry / Entrepreneurship stream, Western University) with a research partner at Robarts · Concept and plan stage, no working prototype yet · Final deliverable due April 2, 2027",
   links: [{ label: "Clarity team site", href: "https://clarity-murex-nine.vercel.app" }],
 };
 

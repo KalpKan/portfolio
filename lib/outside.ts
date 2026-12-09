@@ -40,7 +40,7 @@ const BUILDING: readonly OutsideEntry[] = [
     role: "Director of Lab and Research",
     where: "Western University",
     dates: "2026 – present",
-    text: "Helping launch Western's iGEM team, for the international synthetic biology competition, under the Western Engineering Biomedical Club. We reached out to faculty across campus to find our advisors: Dr. Karas is our primary PI and Dr. Pearce our secondary PI, and Dr. Pyne is also working with us. Through Dr. Pearce's FAST lab, our project is about upcycling post-consumer PLA plastic into yeast biomass. In January the team pitches ideas for where the project should go to a panel of faculty judges.",
+    text: "Helping launch Western's iGEM team, for the international synthetic biology competition, under the Western Engineering Biomedical Club. We reached out to faculty across campus and recruited our faculty advisors. Our project is about upcycling post-consumer PLA plastic into yeast biomass. In January the team pitches ideas for where the project should go to a panel of faculty judges.",
   },
   {
     slug: "students-fight-parkinsons",

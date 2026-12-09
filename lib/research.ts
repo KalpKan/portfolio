@@ -27,7 +27,7 @@ export type ResearchGlyphId = (typeof RESEARCH_GLYPH_IDS)[number];
 
 /** The Research window's header line. */
 export const RESEARCH_HEADER =
-  "Volunteer research in Dr. Alexandre Boutet's group at the University Health Network (Toronto), on epilepsy and neuromodulation, alongside work at Western.";
+  "Volunteer research at the NeuroImprint Lab at the University Health Network (Toronto), on epilepsy and neuromodulation, alongside work at Western.";
 
 /** In the order the Research window and /research list them. */
 export const RESEARCH: readonly ResearchEntry[] = [
@@ -37,7 +37,7 @@ export const RESEARCH: readonly ResearchEntry[] = [
     logo: "/images/logos/uhn.webp",
     logoAlt: "University Health Network logo",
     title: "Neuromodulation for spinocerebellar ataxia: a systematic review",
-    role: "Co-first author (with Malin Daunt)",
+    role: "Co-first author",
     where: "University Health Network / Western University",
     status: "Written — in review",
     description:
@@ -53,7 +53,7 @@ export const RESEARCH: readonly ResearchEntry[] = [
     where: "University Health Network",
     status: "In progress",
     description:
-      "Radiofrequency heating of implanted DBS systems during MRI at low and ultra-high field. At 0.5 T, patients are starting to be scanned; at 7 T, the work is still at the animal-study stage. Led by MSc candidate Hezekiah Au; PI Dr. Alexandre Boutet.",
+      "Radiofrequency heating of implanted DBS systems during MRI at low and ultra-high field. At 0.5 T, patients are starting to be scanned; at 7 T, the work is still at the animal-study stage.",
   },
   {
     slug: "seeg-mri-heating",

@@ -29,14 +29,14 @@ const porschePcbKeychain: CaseStudy = {
   kicker: "Hardware · KiCad · July 2025",
   title: "Porsche PCB keychain",
   lede:
-    "A small PCB with a keychain hole, a Porsche cut clean through it, three LEDs on the underside and a USB-C plug: plug it into your phone and the Porsche glows. One of my first PCB designs, made for my friend Yash's birthday.",
+    "A small PCB with a keychain hole, a Porsche cut clean through it, three LEDs on the underside and a USB-C plug: plug it into your phone and the Porsche glows. One of my first PCB designs, made for a friend's birthday.",
   hero: {
     src: renderBoth,
     alt: "3D render of the board from KiCad, lying on its side: front on top, back below. A green board with a USB-C plug at the right end, a Porsche 911 side profile cut through the board, a round keychain hole at the left end, and three small LEDs on the back beside the cut-out",
     caption: "Front and back of the board, rendered from the KiCad file. The Porsche and the keychain hole are cut through the board, not printed on it.",
   },
   problem:
-    "I made this for my friend Yash's birthday, and it was one of my first PCB-design projects. The idea: a small PCB with a hole so you can attach it to a keychain, a Porsche cut out of the board, three LEDs on the underside and a USB-C port, so when you plug it into your phone the LEDs light up through the cutout and a Porsche glows. The constraints were the ones any first real PCB has. It had to be keychain-sized (12 × 37 mm, 1.6 mm FR4), it had to draw power from USB-C without a chip (which means getting the two configuration-channel resistors right, or the phone never turns the port on), and the car had to survive the trip from a drawing to a board outline a fab will actually cut. Everything is surface-mount (0402 resistors, 0603 LEDs), so the parts go on from a pick-and-place file at the fab rather than by hand.",
+    "I made this for a friend's birthday, and it was one of my first PCB-design projects. The idea: a small PCB with a hole so you can attach it to a keychain, a Porsche cut out of the board, three LEDs on the underside and a USB-C port, so when you plug it into your phone the LEDs light up through the cutout and a Porsche glows. The constraints were the ones any first real PCB has. It had to be keychain-sized (12 × 37 mm, 1.6 mm FR4), it had to draw power from USB-C without a chip (which means getting the two configuration-channel resistors right, or the phone never turns the port on), and the car had to survive the trip from a drawing to a board outline a fab will actually cut. Everything is surface-mount (0402 resistors, 0603 LEDs), so the parts go on from a pick-and-place file at the fab rather than by hand.",
   howItWorks: {
     intro:
       "Nine parts, one sheet. The circuit is deliberately simple so the board could be about the shape: a USB-C plug at one end takes 5 V from the phone, three LEDs sit on the underside along the cut-out, and the Porsche silhouette itself is the design.",
@@ -113,7 +113,7 @@ const porschePcbKeychain: CaseStudy = {
   wanted: [
     "1 photo of the board plugged into a phone with the Porsche glowing (dim room helps)",
     "1 photo of the underside showing the three LEDs, and one on the keychain",
-    "one line: which LED colour(s) went on, and whether Yash has it",
+    "one line: which LED colour(s) went on, and whether my friend has it",
   ],
 };
 
