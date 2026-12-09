@@ -8,6 +8,15 @@
         "value": "kos-bounce",
         "createdAt": "2026-09-20T09:28:14.799Z",
         "reason": "Kalp's mockup card 2e motion spec: 'Dock ... Launch bounces once' — intentional design"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "app/eportfolio/eportfolio.test.tsx"
+        ],
+        "createdAt": "2026-12-03T20:26:24.693Z",
+        "reason": "Claude: the flagged lines are a test asserting that no <img> with an empty src renders (regex in expect().not.toMatch), not shipped markup"
       }
     ]
   }
