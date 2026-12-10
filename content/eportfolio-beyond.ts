@@ -24,6 +24,11 @@ import { loadProjects } from "@/lib/projects";
   from lib/outside.ts; books and songs from lib/site.ts.
 */
 
+/**
+ * `label` says plainly what the photo shows ("Me on the tennis court"). On a
+ * real photo it is that photo's own caption, so it must describe THAT picture;
+ * on an empty slot it renders as "Photo to be added" plus the label.
+ */
 export type PhotoSlot = { src?: string; alt: string; label: string };
 
 /** True once Kalp has written the line (not empty, not a TODO). */
@@ -43,17 +48,17 @@ export const HERO_LEDE =
 /** Six slots: a big one, then five. The two filled ones are the photos already on the desk. */
 export const HERO_PHOTOS: readonly PhotoSlot[] = [
   // already public on the desk's photo frame
-  { src: "/images/kalp/desk.webp", alt: "Kalp in a white T-shirt, adjusting his glasses with both hands in a bright white room", label: "Photo: me" },
+  { src: "/images/kalp/desk.webp", alt: "Kalp in a white T-shirt, adjusting his glasses with both hands in a bright white room", label: "Me" },
   // suggested file: beyond/hero-friends.webp
-  { alt: "", label: "Photo: me with friends" },
+  { alt: "", label: "Me with friends" },
   // suggested file: beyond/hero-pool.webp
-  { alt: "", label: "Photo: me at the pool" },
+  { alt: "", label: "Me at the pool" },
   // already public in the desk's About window
-  { src: "/images/kalp/about.webp", alt: "Kalp sitting on the grass at night in a black sweater, smiling at the camera", label: "Photo: me" },
+  { src: "/images/kalp/about.webp", alt: "Kalp sitting on the grass at night in a black sweater, smiling at the camera", label: "Me, outside" },
   // suggested file: beyond/hero-sneakers.webp
-  { alt: "", label: "Photo: a favourite pair from KK Sneaks" },
+  { alt: "", label: "A favourite pair from KK Sneaks" },
   // suggested file: beyond/hero-rig.webp
-  { alt: "", label: "Photo: my sim racing setup" },
+  { alt: "", label: "My sim racing setup" },
 ];
 
 /** The Profile page's teaser strip: four of the hero slots, so one photo fills both places. */
@@ -74,7 +79,7 @@ export const HOBBIES: readonly Hobby[] = [
   {
     name: "Swimming",
     // suggested file: beyond/swimming.webp
-    photo: { alt: "", label: "Photo: me swimming, or on the pool deck" },
+    photo: { alt: "", label: "Me swimming" },
     line: "I love swimming.",
     // fact from the brief + résumé (lifeguard and swim instructor, City of Toronto, since January 2023)
     shows: "It turned into a job: I've been a lifeguard and swim instructor with the City of Toronto since 2023.",
@@ -82,21 +87,21 @@ export const HOBBIES: readonly Hobby[] = [
   {
     name: "Tennis",
     // suggested file: beyond/tennis.webp
-    photo: { alt: "", label: "Photo: me on the tennis court" },
+    photo: { alt: "", label: "Me on the tennis court" },
     line: "I love playing tennis.",
     shows: "TODO(Kalp): how tennis shows up in the rest of your life.",
   },
   {
     name: "Sim racing",
     // suggested file: beyond/sim-racing.webp
-    photo: { alt: "", label: "Photo: my sim racing rig" },
+    photo: { alt: "", label: "My sim racing rig" },
     line: "Really into sim racing.",
     shows: "TODO(Kalp): how sim racing shows up in the rest of your life.",
   },
   {
     name: "Clash Royale",
     // suggested file: beyond/clash-royale.webp (a screenshot of your profile works)
-    photo: { alt: "", label: "Screenshot: my Clash Royale profile" },
+    photo: { alt: "", label: "My Clash Royale profile (a screenshot)" },
     line: "Ten years in, 14K trophies.",
     // fact from projects.json (emotes tagline)
     shows: "It's why I built the Emote Detector: webcam gestures that fire Clash Royale emotes.",
@@ -104,7 +109,7 @@ export const HOBBIES: readonly Hobby[] = [
   {
     name: "Reselling",
     // suggested file: beyond/kk-sneaks.webp
-    photo: { alt: "", label: "Photo: KK Sneaks, sneakers and streetwear" },
+    photo: { alt: "", label: "KK Sneaks" },
     line: "Sneakers and streetwear, as KK Sneaks. I love the hunt.",
     shows: "TODO(Kalp): how reselling shows up in the rest of your life.",
   },
@@ -136,7 +141,7 @@ export const MADE_FOR_PEOPLE: readonly Made[] = [
     "/images/covers/porsche-pcb-keychain.webp",
     "KiCad renders of the keychain board, front and back: a green PCB with a Porsche silhouette cut through it and a USB-C plug at one end",
     // suggested file: beyond/keychain.webp
-    { alt: "", label: "Photo: the finished keychain" },
+    { alt: "", label: "The finished keychain" },
     "Read the case study",
   ),
   made(
@@ -144,7 +149,7 @@ export const MADE_FOR_PEOPLE: readonly Made[] = [
     "/images/covers/plantit.webp",
     "The Plant It sign-in screen on a green gradient",
     // suggested file: beyond/plantit.webp
-    { alt: "", label: "Photo: the waterer with a plant" },
+    { alt: "", label: "The waterer with a plant" },
     "Open Plant It",
   ),
   made(
@@ -152,7 +157,7 @@ export const MADE_FOR_PEOPLE: readonly Made[] = [
     "/images/covers/emotes.webp",
     "The Emote Detector page: three gesture icons, thumbs up, flex and yawn, over the camera frame",
     // suggested file: beyond/emotes.webp
-    { alt: "", label: "Photo: me playing with the Emote Detector" },
+    { alt: "", label: "Me playing with the Emote Detector" },
     "Try the Emote Detector",
   ),
 ];
@@ -175,13 +180,13 @@ function outside(slug: string): OutsideEntry {
 
 export const SHOWING_UP: readonly ShowingUp[] = [
   // suggested file: beyond/hospice-vaughan.webp
-  { entry: outside("hospice-vaughan"), photo: { alt: "", label: "Photo: Hospice Vaughan, or my volunteer badge (no residents)" } },
+  { entry: outside("hospice-vaughan"), photo: { alt: "", label: "Hospice Vaughan" } },
   // suggested file: beyond/lhsc.webp
-  { entry: outside("lhsc-victoria"), photo: { alt: "", label: "Photo: Victoria Hospital, or my volunteer badge (no patients)" } },
+  { entry: outside("lhsc-victoria"), photo: { alt: "", label: "Victoria Hospital" } },
   // suggested file: beyond/tutoring.webp
-  { entry: outside("ipro-tutoring"), photo: { alt: "", label: "Photo: my tutoring setup (no students)" } },
+  { entry: outside("ipro-tutoring"), photo: { alt: "", label: "Tutoring" } },
   // suggested file: beyond/chess.webp
-  { entry: outside("tdsb-chess-league"), photo: { alt: "", label: "Photo: the boards at a tournament (no students' faces)" } },
+  { entry: outside("tdsb-chess-league"), photo: { alt: "", label: "A TDSB chess tournament" } },
 ];
 
 /* ---------------------------------------------- shelf and headphones */

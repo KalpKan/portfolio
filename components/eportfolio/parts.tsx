@@ -107,13 +107,16 @@ export function ArtifactItem({ a, index }: { a: Artifact; index: number }) {
           <dt>What it shows</dt>
           <dd>{a.shows}</dd>
         </dl>
-        <p className="ep-actions">
-          {a.links.map((l) => (
-            <EpLink key={l.href} href={l.href} className="ep-button">
-              {l.label} <span aria-hidden="true">{external(l.href) || l.href.endsWith(".pdf") ? "↗" : "→"}</span>
-            </EpLink>
-          ))}
-        </p>
+        {a.teamPreview ? <p className="ep-team-note">{a.teamPreview}</p> : null}
+        {a.links.length ? (
+          <p className="ep-actions">
+            {a.links.map((l) => (
+              <EpLink key={l.href} href={l.href} className="ep-button">
+                {l.label} <span aria-hidden="true">{external(l.href) || l.href.endsWith(".pdf") ? "↗" : "→"}</span>
+              </EpLink>
+            ))}
+          </p>
+        ) : null}
         <p className="ep-cite">({a.cite})</p>
       </div>
     </article>

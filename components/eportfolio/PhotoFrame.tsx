@@ -17,6 +17,7 @@ export default function PhotoFrame({
   tone = "paper",
   className,
   priority,
+  caption = true,
 }: {
   slot: PhotoSlot;
   /** CSS aspect-ratio, e.g. "4 / 5". Omit to fill a grid cell. */
@@ -25,17 +26,25 @@ export default function PhotoFrame({
   tone?: Tone;
   className?: string;
   priority?: boolean;
+  /** Show the slot's label as a caption on a real photo (off where a title sits right under it). */
+  caption?: boolean;
 }) {
   const style = aspect ? { aspectRatio: aspect } : undefined;
+  // A real photo carries its OWN label as its caption, inside its own frame,
+  // so a caption can never sit on (or beside) a different photo.
   if (slot.src) {
     return (
-      <div className={`ep-photo ${className ?? ""}`} style={style}>
+      <figure className={`ep-photo ${className ?? ""}`} style={style}>
         <Image src={slot.src} alt={slot.alt} fill sizes={sizes} priority={priority} />
-      </div>
+        {caption ? <figcaption className="ep-photo-cap">{slot.label}</figcaption> : null}
+      </figure>
     );
   }
+  // An empty slot says so explicitly (Kalp, 2026-12-10: "explicitly put in
+  // the pictures that these pictures need to be populated").
   return (
     <div className={`ep-photo ep-photo--empty ep-photo--${tone} ${className ?? ""}`} style={style} data-placeholder="">
+      <span className="ep-photo-todo">Photo to be added</span>
       <span className="ep-photo-label">{slot.label}</span>
     </div>
   );

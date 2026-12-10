@@ -1,0 +1,277 @@
+{
+ "axe": {
+  "profile-1440-light": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  },
+  "clarity-1440-light": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  },
+  "beyond-1440-light": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  },
+  "reflection-1440-light": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  },
+  "goals-1440-light": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  },
+  "bibliography-1440-light": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  },
+  "profile-390-light": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  },
+  "clarity-390-light": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  },
+  "beyond-390-light": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  },
+  "reflection-390-light": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  },
+  "goals-390-light": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  },
+  "bibliography-390-light": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  },
+  "profile-1440-dark": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  },
+  "clarity-1440-dark": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  },
+  "beyond-1440-dark": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  },
+  "reflection-1440-dark": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  },
+  "goals-1440-dark": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  },
+  "bibliography-1440-dark": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  },
+  "profile-390-dark": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  },
+  "clarity-390-dark": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  },
+  "beyond-390-dark": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  },
+  "reflection-390-dark": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  },
+  "goals-390-dark": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  },
+  "bibliography-390-dark": {
+   "overflow": 0,
+   "broken": [],
+   "violations": []
+  }
+ },
+ "links": {
+  "http://localhost:3417/eportfolio": "200",
+  "http://localhost:3417/?desk": "200",
+  "http://localhost:3417/eportfolio/clarity": "200",
+  "http://localhost:3417/eportfolio/reflection": "200",
+  "http://localhost:3417/eportfolio/goals": "200",
+  "http://localhost:3417/eportfolio/beyond": "200",
+  "http://localhost:3417/eportfolio/bibliography": "200",
+  "http://localhost:3417/eportfolio/Kalp_Kansara_CV.pdf": "200",
+  "mailto:Kalpkansara123@gmail.com": "skipped",
+  "https://github.com/KalpKan": "200",
+  "https://www.linkedin.com/in/kalp-kansara123/": "skipped",
+  "https://clarity-murex-nine.vercel.app/": "200",
+  "http://localhost:3417/eportfolio/Reflection_Infographic.pdf": "200",
+  "http://localhost:3417/projects/porsche-pcb-keychain": "200",
+  "https://plantit.kalpkan.com/": "200",
+  "https://emotes.kalpkan.com/": "200",
+  "https://openlibrary.org/isbn/9780553380163": "skipped",
+  "https://openlibrary.org/isbn/9780345539786": "skipped",
+  "https://openlibrary.org/isbn/9780345539816": "skipped",
+  "https://openlibrary.org/isbn/9780345539847": "skipped",
+  "https://openlibrary.org/isbn/9780393316049": "skipped",
+  "https://openlibrary.org/isbn/9780060283124": "skipped",
+  "https://openlibrary.org/isbn/9780679720201": "skipped",
+  "https://open.spotify.com/track/1rp2VekrJkaJ71HEaQUwAx": "200",
+  "https://open.spotify.com/track/7leW1Dmvs9A4oDh9i5Qwpz": "200",
+  "https://open.spotify.com/track/0eXJqGwphplL1PYYVMIMGj": "200",
+  "https://music.apple.com/": "200",
+  "https://openlibrary.org/": "skipped",
+  "https://elizabethwells.ca/wp-content/uploads/2012/05/Learning-Philosophy-Article.pdf": "200"
+ },
+ "captions": {
+  "profile-1440-light": [
+   "/images/kalp/desk.webp -> Me",
+   "EMPTY -> Photo to be addedMe at the pool",
+   "/images/kalp/about.webp -> Me, outside",
+   "EMPTY -> Photo to be addedA favourite pair from KK Sneaks"
+  ],
+  "clarity-1440-light": [],
+  "beyond-1440-light": [
+   "/images/kalp/desk.webp -> Me",
+   "EMPTY -> Photo to be addedMe with friends",
+   "EMPTY -> Photo to be addedMe at the pool",
+   "/images/kalp/about.webp -> Me, outside",
+   "EMPTY -> Photo to be addedA favourite pair from KK Sneaks",
+   "EMPTY -> Photo to be addedMy sim racing setup",
+   "EMPTY -> Photo to be addedMe swimming",
+   "EMPTY -> Photo to be addedMe on the tennis court",
+   "EMPTY -> Photo to be addedMy sim racing rig",
+   "EMPTY -> Photo to be addedMy Clash Royale profile (a screenshot)",
+   "EMPTY -> Photo to be addedKK Sneaks",
+   "/images/covers/porsche-pcb-keychain.webp -> (no caption)",
+   "/images/covers/plantit.webp -> (no caption)",
+   "/images/covers/emotes.webp -> (no caption)",
+   "EMPTY -> Photo to be addedHospice Vaughan",
+   "EMPTY -> Photo to be addedVictoria Hospital",
+   "EMPTY -> Photo to be addedTutoring",
+   "EMPTY -> Photo to be addedA TDSB chess tournament"
+  ],
+  "reflection-1440-light": [],
+  "goals-1440-light": [],
+  "bibliography-1440-light": [],
+  "profile-390-light": [
+   "/images/kalp/desk.webp -> Me",
+   "EMPTY -> Photo to be addedMe at the pool",
+   "/images/kalp/about.webp -> Me, outside",
+   "EMPTY -> Photo to be addedA favourite pair from KK Sneaks"
+  ],
+  "clarity-390-light": [],
+  "beyond-390-light": [
+   "/images/kalp/desk.webp -> Me",
+   "EMPTY -> Photo to be addedMe with friends",
+   "EMPTY -> Photo to be addedMe at the pool",
+   "/images/kalp/about.webp -> Me, outside",
+   "EMPTY -> Photo to be addedA favourite pair from KK Sneaks",
+   "EMPTY -> Photo to be addedMy sim racing setup",
+   "EMPTY -> Photo to be addedMe swimming",
+   "EMPTY -> Photo to be addedMe on the tennis court",
+   "EMPTY -> Photo to be addedMy sim racing rig",
+   "EMPTY -> Photo to be addedMy Clash Royale profile (a screenshot)",
+   "EMPTY -> Photo to be addedKK Sneaks",
+   "/images/covers/porsche-pcb-keychain.webp -> (no caption)",
+   "/images/covers/plantit.webp -> (no caption)",
+   "/images/covers/emotes.webp -> (no caption)",
+   "EMPTY -> Photo to be addedHospice Vaughan",
+   "EMPTY -> Photo to be addedVictoria Hospital",
+   "EMPTY -> Photo to be addedTutoring",
+   "EMPTY -> Photo to be addedA TDSB chess tournament"
+  ],
+  "reflection-390-light": [],
+  "goals-390-light": [],
+  "bibliography-390-light": [],
+  "profile-1440-dark": [
+   "/images/kalp/desk.webp -> Me",
+   "EMPTY -> Photo to be addedMe at the pool",
+   "/images/kalp/about.webp -> Me, outside",
+   "EMPTY -> Photo to be addedA favourite pair from KK Sneaks"
+  ],
+  "clarity-1440-dark": [],
+  "beyond-1440-dark": [
+   "/images/kalp/desk.webp -> Me",
+   "EMPTY -> Photo to be addedMe with friends",
+   "EMPTY -> Photo to be addedMe at the pool",
+   "/images/kalp/about.webp -> Me, outside",
+   "EMPTY -> Photo to be addedA favourite pair from KK Sneaks",
+   "EMPTY -> Photo to be addedMy sim racing setup",
+   "EMPTY -> Photo to be addedMe swimming",
+   "EMPTY -> Photo to be addedMe on the tennis court",
+   "EMPTY -> Photo to be addedMy sim racing rig",
+   "EMPTY -> Photo to be addedMy Clash Royale profile (a screenshot)",
+   "EMPTY -> Photo to be addedKK Sneaks",
+   "/images/covers/porsche-pcb-keychain.webp -> (no caption)",
+   "/images/covers/plantit.webp -> (no caption)",
+   "/images/covers/emotes.webp -> (no caption)",
+   "EMPTY -> Photo to be addedHospice Vaughan",
+   "EMPTY -> Photo to be addedVictoria Hospital",
+   "EMPTY -> Photo to be addedTutoring",
+   "EMPTY -> Photo to be addedA TDSB chess tournament"
+  ],
+  "reflection-1440-dark": [],
+  "goals-1440-dark": [],
+  "bibliography-1440-dark": [],
+  "profile-390-dark": [
+   "/images/kalp/desk.webp -> Me",
+   "EMPTY -> Photo to be addedMe at the pool",
+   "/images/kalp/about.webp -> Me, outside",
+   "EMPTY -> Photo to be addedA favourite pair from KK Sneaks"
+  ],
+  "clarity-390-dark": [],
+  "beyond-390-dark": [
+   "/images/kalp/desk.webp -> Me",
+   "EMPTY -> Photo to be addedMe with friends",
+   "EMPTY -> Photo to be addedMe at the pool",
+   "/images/kalp/about.webp -> Me, outside",
+   "EMPTY -> Photo to be addedA favourite pair from KK Sneaks",
+   "EMPTY -> Photo to be addedMy sim racing setup",
+   "EMPTY -> Photo to be addedMe swimming",
+   "EMPTY -> Photo to be addedMe on the tennis court",
+   "EMPTY -> Photo to be addedMy sim racing rig",
+   "EMPTY -> Photo to be addedMy Clash Royale profile (a screenshot)",
+   "EMPTY -> Photo to be addedKK Sneaks",
+   "/images/covers/porsche-pcb-keychain.webp -> (no caption)",
+   "/images/covers/plantit.webp -> (no caption)",
+   "/images/covers/emotes.webp -> (no caption)",
+   "EMPTY -> Photo to be addedHospice Vaughan",
+   "EMPTY -> Photo to be addedVictoria Hospital",
+   "EMPTY -> Photo to be addedTutoring",
+   "EMPTY -> Photo to be addedA TDSB chess tournament"
+  ],
+  "reflection-390-dark": [],
+  "goals-390-dark": [],
+  "bibliography-390-dark": []
+ }
+}

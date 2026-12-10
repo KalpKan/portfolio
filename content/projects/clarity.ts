@@ -31,9 +31,9 @@ const clarity: CaseStudy = {
     diagram: "clarity",
     steps: [
       {
-        title: "A knee sleeve with a sensor puck",
+        title: "A knee sleeve",
         body:
-          "The form factor is a comfortable, portable knee sleeve with a detachable sensor puck. It is meant to be used at home by patients and in clinics, to shorten the diagnostic timeline.",
+          "The form factor is a comfortable, portable knee sleeve. It is meant to be used at home by patients and in clinics, to shorten the diagnostic timeline.",
       },
       {
         title: "Several kinds of sensing",
@@ -63,8 +63,8 @@ const clarity: CaseStudy = {
       {
         src: device,
         tone: "document",
-        alt: "Screenshot of the device section of the Clarity site: a concept rendering of a grey knit knee sleeve with a teal strap and a round white sensor puck, a facts card, and three more concept renderings below",
-        caption: "The device section of the team site. These are concept renderings of the sleeve and puck, not a built prototype.",
+        alt: "Screenshot of the device section of the Clarity site: a concept rendering of a grey knit knee sleeve with a teal strap, a facts card, and three more concept renderings below",
+        caption: "The device section of the team site. These are concept renderings of the sleeve, not a built prototype.",
       },
       {
         src: timeline,
@@ -80,7 +80,7 @@ const clarity: CaseStudy = {
     "Team site: Next.js on Vercel",
     "3D ultrasound (proposed)",
     "NIR + temperature sensing (proposed)",
-    "Knee sleeve + sensor puck (concept)",
+    "Knee sleeve (concept)",
   ],
   repo: null,
   status:

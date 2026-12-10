@@ -89,7 +89,7 @@ export default function BeyondPage() {
           {MADE_FOR_PEOPLE.map((m) => (
             <li key={m.slug}>
               <EpLink href={m.href} className="ep-made-link">
-                <PhotoFrame slot={m.photo.src ? m.photo : m.image} aspect="4 / 3" sizes="(max-width: 900px) 100vw, 360px" />
+                <PhotoFrame slot={m.photo.src ? m.photo : m.image} caption={Boolean(m.photo.src)} aspect="4 / 3" sizes="(max-width: 900px) 100vw, 360px" />
                 <span className="ep-made-name">{m.name}</span>
               </EpLink>
               <p>{m.tagline}</p>

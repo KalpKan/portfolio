@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 
@@ -179,14 +179,42 @@ describe("Beyond the Classroom", () => {
       expect(existsSync(path.join(PUBLIC, slot.src)), slot.src).toBe(true);
       expect(slot.alt.length, slot.src).toBeGreaterThan(10);
     }
-    for (const slot of ALL_SLOTS) expect(slot.label.length).toBeGreaterThan(3);
+    for (const slot of ALL_SLOTS) expect(slot.label.trim().length).toBeGreaterThan(1);
   });
 
   it("an empty slot renders a labelled tinted frame, never an <img> without a source", () => {
     const markup = html(<BeyondPage />);
     expect(markup).toContain("data-placeholder");
-    expect(markup).toContain("Photo: me on the tennis court");
     expect(markup).not.toMatch(/<img[^>]*src=""/);
+    // every empty frame says explicitly that its photo still has to be added
+    const empties = [...markup.matchAll(/<div class="ep-photo ep-photo--empty[^"]*"[^>]*>(.*?)<\/div>/g)];
+    expect(empties.length).toBeGreaterThan(5);
+    for (const m of empties) expect(m[1]).toMatch(/^<span class="ep-photo-todo">Photo to be added<\/span><span class="ep-photo-label">[^<]+<\/span>$/);
+    expect(markup).toContain('<span class="ep-photo-label">Me on the tennis court</span>');
+  });
+
+  it("a real photo's caption is its own slot's label, inside its own frame (no borrowed captions)", () => {
+    let captioned = 0;
+    for (const [, page] of PAGES) {
+      const markup = html(page()).replace(/&#x27;/g, "'");
+      for (const m of markup.matchAll(/<figure class="ep-photo[^"]*"[^>]*><img src="([^"]+)" alt="[^"]*"\/>(?:<figcaption class="ep-photo-cap">([^<]+)<\/figcaption>)?<\/figure>/g)) {
+        if (!m[2]) continue;
+        const slot = ALL_SLOTS.find((s) => s.src === m[1]);
+        expect(slot, m[1]).toBeDefined();
+        expect(m[2], m[1]).toBe(slot!.label);
+        captioned++;
+      }
+    }
+    expect(captioned, "captions found on real photos").toBeGreaterThanOrEqual(4);
+    // the two photos already on the desk are captioned truthfully
+    expect(ALL_SLOTS.find((s) => s.src === "/images/kalp/desk.webp")?.label).toBe("Me");
+    expect(ALL_SLOTS.find((s) => s.src === "/images/kalp/about.webp")?.label).toBe("Me, outside");
+  });
+
+  it("labels are plain descriptions, not draft 'X, or Y' wording or a 'Photo:' prefix", () => {
+    for (const slot of ALL_SLOTS) {
+      expect(slot.label, slot.label).not.toMatch(/, or |^Photo:|^Screenshot:|\(no /);
+    }
   });
 
   it("lines Kalp has not written yet (TODO) never render", () => {
@@ -204,8 +232,62 @@ describe("Beyond the Classroom", () => {
     if (!filled(SHELF_LINE)) expect(markup).not.toContain(SHELF_LINE);
   });
 
-  it("volunteering photo slots say no patients, residents or students", () => {
-    for (const s of SHOWING_UP) expect(s.photo.label, s.entry.slug).toMatch(/\(no /);
+  it("the volunteering slots keep the no-patients/residents/students rule in the content file", () => {
+    const src = readFileSync(path.resolve(__dirname, "..", "..", "content", "eportfolio-beyond.ts"), "utf8");
+    expect(src).toMatch(/MUST NOT SHOW PATIENTS, RESIDENTS, FAMILIES OR STUDENTS/);
+    expect(SHOWING_UP.map((s) => s.photo.label)).toEqual(["Hospice Vaughan", "Victoria Hospital", "Tutoring", "A TDSB chess tournament"]);
+  });
+});
+
+describe("team files are not downloadable (Kalp, 2026-12-10)", () => {
+  const TEAM = ["Clarity_Executive_Summary.pdf", "Clarity_Pitch_Deck.pdf"];
+
+  it("the team PDFs are not in public/ at all", () => {
+    const walk = (d: string): string[] =>
+      readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [e.name]));
+    const all = walk(PUBLIC);
+    for (const f of TEAM) expect(all, f).not.toContain(f);
+    expect(all.filter((f) => /executive.?summary|pitch.?deck/i.test(f) && f.endsWith(".pdf"))).toEqual([]);
+  });
+
+  it("no page, artifact or reference links to them", () => {
+    for (const [, page] of PAGES) {
+      const markup = html(page());
+      for (const f of TEAM) expect(markup, f).not.toContain(f);
+    }
+    const json = JSON.stringify({ ARTIFACTS, REFERENCES });
+    for (const f of TEAM) expect(json, f).not.toContain(f);
+  });
+
+  it("team artifacts are previews: a note, no links", () => {
+    for (const id of ["exec-summary", "pitch-deck"]) {
+      const a = ARTIFACTS.find((x) => x.id === id)!;
+      expect(a.links, id).toEqual([]);
+      expect(a.teamPreview, id).toMatch(/team document, shown here as a preview only/i);
+    }
+    const refs = REFERENCES.filter((r) => /Executive summary|Joint inflammation, measured/.test(r.html));
+    expect(refs).toHaveLength(2);
+    for (const r of refs) {
+      expect(r.href, r.key).toBeUndefined();
+      expect(r.html).toMatch(/\[Unpublished/);
+    }
+  });
+
+  it("the pitch deck preview shows only finished slides", () => {
+    const deck = ARTIFACTS.find((x) => x.id === "pitch-deck")!;
+    const shown = [deck.image, ...(deck.more ?? [])].map((i) => (typeof i.src === "string" ? i.src : i.src.src));
+    expect(shown.map((s) => path.basename(s))).toEqual(["deck-slide-01.webp", "deck-slide-02.webp"]);
+    for (const n of ["05", "06", "11"]) expect(existsSync(path.join(PUBLIC, "eportfolio", `deck-slide-${n}.webp`)), n).toBe(false);
+  });
+});
+
+describe("no puck (Kalp, 2026-12-10: the team moved away from it)", () => {
+  it("no ePortfolio page and no Clarity content mentions a puck", () => {
+    for (const [, page] of PAGES) expect(html(page()).toLowerCase()).not.toContain("puck");
+    const root = path.resolve(__dirname, "..", "..");
+    for (const f of ["content/eportfolio.ts", "content/eportfolio-beyond.ts", "content/projects/clarity.ts", "projects.json", "components/showcase/diagrams/index.tsx"]) {
+      expect(readFileSync(path.join(root, f), "utf8").toLowerCase(), f).not.toContain("puck");
+    }
   });
 });
 

@@ -35,10 +35,10 @@ export const DIAGRAMS: Record<DiagramId, FlowData> = {
     edges: ["VBUS 5 V", "lights"],
   },
   clarity: {
-    title: "Clarity concept: a swollen joint is hard to read from the outside, a knee sleeve with a sensor puck scans it, and the clinician gets a bleed-or-inflammation answer in the same visit",
+    title: "Clarity concept: a swollen joint is hard to read from the outside, a knee sleeve scans it, and the clinician gets a bleed-or-inflammation answer in the same visit",
     nodes: [
       { id: "joint", title: "A swollen joint", sub: ["flare, fluid or bleed", "looks the same outside", "today: specialist, needle, MRI"] },
-      { id: "dev", title: "Clarity sleeve", sub: ["knit sleeve + sensor puck", "3D ultrasound, NIR,", "temperature (concept)"] },
+      { id: "dev", title: "Clarity sleeve", sub: ["knit sleeve", "3D ultrasound, NIR,", "temperature (concept)"] },
       { id: "ans", title: "Answer at the visit", sub: ["bleed or inflammation", "aspirate / inject / refer", "nurse, physio or GP"] },
     ],
     edges: ["scan", "reading"],

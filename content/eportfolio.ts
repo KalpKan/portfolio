@@ -6,7 +6,6 @@ import execPreview from "@/public/eportfolio/exec-1.webp";
 import reflPreview from "@/public/eportfolio/refl-1.webp";
 import deckTitle from "@/public/eportfolio/deck-slide-01.webp";
 import deckAgenda from "@/public/eportfolio/deck-slide-02.webp";
-import deckSolution from "@/public/eportfolio/deck-slide-05.webp";
 import siteHome from "@/public/images/projects/clarity/site-home.webp";
 import siteDevice from "@/public/images/projects/clarity/site-device.webp";
 import siteTimeline from "@/public/images/projects/clarity/site-timeline.webp";
@@ -152,7 +151,7 @@ export const CLARITY = {
   /** DRAFT intro. */
   intro: [
     "Clarity is my Med Sci 4000E capstone, in the Industry/Entrepreneurship stream. Four of us, Kathryn, Jessie, Vitalina and me, are working with Dr. Aaron Fenster at Robarts Research Institute.",
-    "The problem: a hot, swollen joint in someone with arthritis can be a flare, a fluid build-up or a bleed into the joint, and from the outside they look the same. Telling them apart today means a specialist, a needle or an MRI. Clarity is a knee sleeve with a sensor puck that combines 3D ultrasound with near-infrared and temperature sensing, so a nurse, physiotherapist or rural family physician could tell a bleed from inflammation in the same visit.",
+    "The problem: a hot, swollen joint in someone with arthritis can be a flare, a fluid build-up or a bleed into the joint, and from the outside they look the same. Telling them apart today means a specialist, a needle or an MRI. Clarity is a knee sleeve that combines 3D ultrasound with near-infrared and temperature sensing, so a nurse, physiotherapist or rural family physician could tell a bleed from inflammation in the same visit.",
     "We are at the concept and plan stage. The prototype gets built in January and February, and we pitch in April 2027.",
   ],
   team: {
@@ -188,6 +187,11 @@ export type Artifact = {
   image: Img;
   /** Extra pictures (gallery). */
   more?: readonly Img[];
+  /**
+   * A team document (Kalp, 2026-12-10: "Don't allow the downloading of team
+   * files"): shown as a preview only, with no link to the file, and this note.
+   */
+  teamPreview?: string;
   /** Why it is here and what it shows (DRAFT, Kalp to edit). */
   why: string;
   shows: string;
@@ -215,8 +219,8 @@ export const ARTIFACTS: readonly Artifact[] = [
       },
       {
         src: siteDevice,
-        alt: "The device section of the Clarity site: concept renderings of a grey knit knee sleeve with a round white sensor puck",
-        caption: "Concept renderings of the sleeve and sensor puck. Not a built device.",
+        alt: "The device section of the Clarity site: concept renderings of a grey knit knee sleeve",
+        caption: "Concept renderings of the sleeve. Not a built device.",
       },
     ],
     why: "This is our PIP, the plan the whole project runs on, and the piece of Clarity I built myself: the site, its layout and its animations, using what I'd learned from my own software projects.",
@@ -227,12 +231,13 @@ export const ARTIFACTS: readonly Artifact[] = [
   {
     id: "exec-summary",
     title: "Executive summary, BerQ RNG Business Plan Competition",
-    format: "PDF · 2 pages",
+    format: "Team document · preview of page 1 of 2",
     date: "November 2026",
-    image: { src: execPreview, alt: "First page of the Clarity executive summary for the BerQ RNG Business Plan Competition 2027" },
+    image: { src: execPreview, alt: "Preview of the first page of the Clarity executive summary for the BerQ RNG Business Plan Competition 2027" },
+    teamPreview: "A team document, shown here as a preview only.",
     why: "I found this competition through what I knew of the venture capital space, as a way to fund a better prototype. It is also the clearest example of the planning mistake I reflect on: we found it with two days or less to apply.",
     shows: "Clarity written as a business: the problem, the product, the market, operations, the team and the financials. Writing it was my first time putting a device idea into those terms.",
-    links: [{ label: "Open the PDF", href: "/eportfolio/Clarity_Executive_Summary.pdf" }],
+    links: [],
     cite: "Kansara, Medeiros, Chao, & Batig, 2026",
   },
   {
@@ -252,16 +257,16 @@ export const ARTIFACTS: readonly Artifact[] = [
   {
     id: "pitch-deck",
     title: "Pitch deck, in progress",
-    format: "Slides · PDF · 16 slides",
+    format: "Team document · preview of 2 slides",
     date: "November 2026 to April 2027",
     image: { src: deckTitle, alt: "Title slide of the Clarity pitch deck: the word Clarity, large, with the line Joint Inflammation, Measured" },
-    more: [
-      { src: deckAgenda, alt: "Agenda slide listing ten sections from Company Overview to The Ask" },
-      { src: deckSolution, alt: "Our Solution slide with three sensing modes: 3D ultrasound, near-infrared sensing and thermal sensing" },
-    ],
+    // Only finished slides: the title and the agenda. The rest still hold
+    // placeholder text, so they are not shown.
+    more: [{ src: deckAgenda, alt: "Agenda slide listing ten sections from Company Overview to The Ask" }],
+    teamPreview: "A team document, shown here as a preview only. The rest of the deck is still being built.",
     why: "The deck we will pitch with. I'm including it now, before it is finished, so the final portfolio can show how it changed.",
-    shows: "The structure and look of our pitch. Most slides still hold placeholder text that is being replaced as the pitch comes together.",
-    links: [{ label: "Open the PDF", href: "/eportfolio/Clarity_Pitch_Deck.pdf" }],
+    shows: "The structure and look of our pitch: the title and the ten sections we will cover, from the company overview to the ask.",
+    links: [],
     cite: "Medeiros, Kansara, Chao, & Batig, 2026",
   },
 ];
@@ -497,7 +502,6 @@ export const REFERENCES: readonly { key: string; html: string; href?: string }[]
   {
     key: "Kansara, Medeiros, Chao, & Batig, 2026",
     html: "Kansara, K., Medeiros, K., Chao, J., &amp; Batig, V. (2026). <em>Clarity: Multimodal joint imaging at the point of care. Executive summary for the BerQ RNG Business Plan Competition 2027</em> [Unpublished manuscript]. Western University.",
-    href: "/eportfolio/Clarity_Executive_Summary.pdf",
   },
   {
     key: "Medeiros, Chao, Batig, & Kansara, 2026",
@@ -506,8 +510,7 @@ export const REFERENCES: readonly { key: string; html: string; href?: string }[]
   },
   {
     key: "Medeiros, Kansara, Chao, & Batig, 2026",
-    html: "Medeiros, K., Kansara, K., Chao, J., &amp; Batig, V. (2026). <em>Clarity: Joint inflammation, measured</em> [Pitch deck in preparation]. Western University.",
-    href: "/eportfolio/Clarity_Pitch_Deck.pdf",
+    html: "Medeiros, K., Kansara, K., Chao, J., &amp; Batig, V. (2026). <em>Clarity: Joint inflammation, measured</em> [Unpublished pitch deck in preparation]. Western University.",
   },
   {
     key: "Open Library, n.d.",
